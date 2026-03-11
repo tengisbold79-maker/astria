@@ -1,0 +1,33 @@
+
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-dotenv==1.0.1
+python-multipart==0.0.9
+
+
+langchain==0.3.0
+langchain-core==0.3.0
+langchain-community==0.3.0
+langchain-openai==0.2.0
+langchain-text-splitters==0.3.0
+
+openai==1.40.0
+tiktoken==0.7.0
+
+# ===== Vector / Graph =====
+neo4j==5.24.0
+numpy==1.26.4
+
+# ===== OCR / Document =====
+PyMuPDF==1.24.9
+pytesseract==0.3.10
+Pillow==10.4.0
+
+supabase==2.16.0
+
+# ===== Utilities =====
+requests==2.32.3
+pydantic==2.8.2
+pydantic-settings==2.12.0
+tenacity==8.5.0
+tqdm==4.67.1
