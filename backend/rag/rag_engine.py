@@ -208,7 +208,7 @@ class AstriaRAGEngine:
             "### Формат\n"
             "1. Гол хариулт\n"
             "2. Нэмэлт тайлбар (хэрэгтэй бол)\n"
-            "3. Эх сурвалж"
+            "3. Эх сурвалж Асуусан утгын зөв файлыг"
         )
 
         logger.info("llm_invoke_start | context_chars=%s", len(context))

@@ -19,7 +19,7 @@ from backend.core.config import (
     VEC_INDEX_NAME, VEC_NODE_LABEL, VEC_TEXT_PROP, VEC_EMB_PROP,
 )
 
-RAW_DIR = "data/raw"
+RAW_DIR = "data/raw/"
 
 
 @dataclass

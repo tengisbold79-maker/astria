@@ -218,3 +218,46 @@ Traceback (most recent call last):
   File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\io\_common.py", line 263, in on_failure
     raise self._hydrate_error(metadata)
 neo4j.exceptions.ClientError: {code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: Index query vector has 1536 dimensions, but indexed vectors have 3072.}
+2026-03-12 12:47:08,977 | ERROR | api | rag_answer_failed
+neo4j.exceptions.GqlError: {gql_status: 52U00} {gql_status_description: error: procedure exception - custom procedure execution error cause. Execution of the procedure db.index.vector.queryNodes() failed due to java.lang.IllegalArgumentException: Index query vector has 1536 dimensions, but indexed vectors have 3072..} {message: 52U00: Execution of the procedure db.index.vector.queryNodes() failed due to java.lang.IllegalArgumentException: Index query vector has 1536 dimensions, but indexed vectors have 3072..} {diagnostic_record: {'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}} {raw_classification: None}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\tengisbold\OneDrive - Digital Concept\Documents\CHATBOT_PROJECT\AstraAi\AstraAi\backend\api\main.py", line 231, in chat
+    answer_text = engine.answer(req.message)
+  File "C:\Users\tengisbold\OneDrive - Digital Concept\Documents\CHATBOT_PROJECT\AstraAi\AstraAi\backend\rag\rag_engine.py", line 193, in answer
+    ctx_rows = self.retrieve(question, needs_rerank=route.needs_rerank)
+  File "C:\Users\tengisbold\OneDrive - Digital Concept\Documents\CHATBOT_PROJECT\AstraAi\AstraAi\backend\rag\rag_engine.py", line 98, in retrieve
+    vhits = self._vector_topk(query, k=self.top_k)
+  File "C:\Users\tengisbold\OneDrive - Digital Concept\Documents\CHATBOT_PROJECT\AstraAi\AstraAi\backend\rag\rag_engine.py", line 87, in _vector_topk
+    return self.vs.similarity_search_with_score(query, k=k)
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 1051, in similarity_search_with_score
+    docs = self.similarity_search_with_score_by_vector(
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 1174, in similarity_search_with_score_by_vector
+    results = self.query(read_query, params=parameters)
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 683, in query
+    data, _, _ = self._driver.execute_query(
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\driver.py", line 978, in execute_query
+    return session._run_transaction(
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\work\session.py", line 588, in _run_transaction
+    result = transaction_function(tx, *args, **kwargs)
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\driver.py", line 1315, in _work
+    return transformer(res)
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\work\result.py", line 802, in to_eager_result
+    self._buffer_all()
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\work\result.py", line 459, in _buffer_all
+    self._buffer()
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\work\result.py", line 448, in _buffer
+    for record in self:
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\work\result.py", line 398, in __iter__
+    self._connection.fetch_message()
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\io\_common.py", line 193, in inner
+    func(*args, **kwargs)
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\io\_bolt.py", line 863, in fetch_message
+    res = self._process_message(tag, fields)
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\io\_bolt5.py", line 1208, in _process_message
+    response.on_failure(summary_metadata or {})
+  File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\io\_common.py", line 263, in on_failure
+    raise self._hydrate_error(metadata)
+neo4j.exceptions.ClientError: {code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: Index query vector has 1536 dimensions, but indexed vectors have 3072.}

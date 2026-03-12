@@ -6,7 +6,7 @@ def get_embeddings():
     Central place for embeddings to avoid circular imports.
     Uses OpenAIEmbeddings. Make sure OPENAI_API_KEY is set.
     """
-    model = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
+    model = os.getenv("EMBEDDING_MODEL", "text-embedding-3-large")
     return OpenAIEmbeddings(model=model)
 
 def get_llm():
