@@ -93,10 +93,22 @@ class ConversationOut(BaseModel):
 class ConversationUpdate(BaseModel):
     title: str
 
+HAMTDAA_USER_NAMESPACE = uuid.UUID("8f5e1ae4-b1a4-4d0f-bb5b-7cc15f5d8bb4")
+
+
+def normalize_user_id(raw_user_id: str) -> str:
+    try:
+        return str(uuid.UUID(raw_user_id))
+    except ValueError:
+        # Keep the existing UUID-based schema by mapping external identities
+        # into stable UUIDs.
+        return str(uuid.uuid5(HAMTDAA_USER_NAMESPACE, raw_user_id))
+
+
 def get_user_id(x_user_id: Optional[str]) -> str:
     if not x_user_id:
         raise HTTPException(status_code=400, detail="X-User-Id header алга байна.")
-    return x_user_id
+    return normalize_user_id(x_user_id)
 
 
 def create_conversation(user_id: str, first_message: str) -> str:
@@ -186,11 +198,12 @@ def get_messages(
 def rename_conversation(
     conv_id: str,
     payload: ConversationUpdate,
-    user_id: str = Header(..., alias="X-User-Id"),
+    x_user_id: str = Header(..., alias="X-User-Id"),
 ):
     """
     Чатын гарчгийг өөрчлөх (Rename)
     """
+    user_id = get_user_id(x_user_id)
     supabase.table("conversations").update(
         {"title": payload.title}
     ).eq("id", conv_id).eq("user_id", user_id).execute()
@@ -200,11 +213,12 @@ def rename_conversation(
 @app.delete("/conversations/{conv_id}")
 def delete_conversation(
     conv_id: str,
-    user_id: str = Header(..., alias="X-User-Id"),
+    x_user_id: str = Header(..., alias="X-User-Id"),
 ):
     """
     Чат + түүнтэй холбоотой мессэжүүдийг устгах
     """
+    user_id = get_user_id(x_user_id)
     supabase.table("messages").delete().eq("conversation_id", conv_id).eq("user_id", user_id).execute()
     supabase.table("conversations").delete().eq("id", conv_id).eq("user_id", user_id).execute()
     return {"ok": True}
