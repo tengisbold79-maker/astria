@@ -1407,3 +1407,515 @@ neo4j.exceptions.ClientError: {code: Neo.ClientError.Procedure.ProcedureCallFail
 2026-03-12 12:51:10,385 | INFO | api | rag_answer_done | answer_len=1539
 2026-03-12 12:51:10,992 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
 2026-03-12 12:51:10,999 | INFO | api | req_end | rid=cabef498-82a9-4a5a-9c7e-cbffea7375a1 | status=200 | ms=31279
+2026-03-12 14:55:50,058 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-12 14:55:50,058 | INFO | backend.rag.rag_engine | RAG init | top_k=5 final_k=4 max_context_chars=2200
+2026-03-12 14:56:24,402 | INFO | api | req_start | rid=9063baaa-526f-43a1-88a9-83b9a6c2420b | method=OPTIONS | path=/conversations | user_id=None
+2026-03-12 14:56:24,402 | INFO | api | req_end | rid=9063baaa-526f-43a1-88a9-83b9a6c2420b | status=200 | ms=0
+2026-03-12 14:56:24,410 | INFO | api | req_start | rid=89b28851-0488-4079-95d8-a4c8949778bf | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 14:56:25,049 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-12 14:56:25,052 | INFO | api | req_end | rid=89b28851-0488-4079-95d8-a4c8949778bf | status=200 | ms=642
+2026-03-12 14:56:26,813 | INFO | api | req_start | rid=66b7c912-afb3-4e16-86d0-98ed2c80f3bc | method=OPTIONS | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4/messages | user_id=None
+2026-03-12 14:56:26,814 | INFO | api | req_end | rid=66b7c912-afb3-4e16-86d0-98ed2c80f3bc | status=200 | ms=1
+2026-03-12 14:56:26,814 | INFO | api | req_start | rid=d3e0a4fb-21d5-41d2-b1b2-9825b354232a | method=GET | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 14:56:27,051 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4 "HTTP/2 200 OK"
+2026-03-12 14:56:27,320 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 14:56:27,322 | INFO | api | req_end | rid=d3e0a4fb-21d5-41d2-b1b2-9825b354232a | status=200 | ms=507
+2026-03-12 15:02:56,389 | INFO | api | req_start | rid=c5aebcad-4b51-48e5-837f-284e52636a3d | method=OPTIONS | path=/conversations/6ebf4c3e-d090-4b01-a326-6a5c27257093/messages | user_id=None
+2026-03-12 15:02:56,390 | INFO | api | req_end | rid=c5aebcad-4b51-48e5-837f-284e52636a3d | status=200 | ms=1
+2026-03-12 15:02:56,392 | INFO | api | req_start | rid=92ff1e5f-8d62-4fa5-8b7d-29417ebff300 | method=GET | path=/conversations/6ebf4c3e-d090-4b01-a326-6a5c27257093/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 15:02:56,683 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.6ebf4c3e-d090-4b01-a326-6a5c27257093 "HTTP/2 200 OK"
+2026-03-12 15:02:56,895 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.6ebf4c3e-d090-4b01-a326-6a5c27257093&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 15:02:56,897 | INFO | api | req_end | rid=92ff1e5f-8d62-4fa5-8b7d-29417ebff300 | status=200 | ms=505
+2026-03-12 15:02:59,342 | INFO | api | req_start | rid=8c787457-3c57-4770-93d5-58e0ffb0ed66 | method=OPTIONS | path=/conversations/6ebf4c3e-d090-4b01-a326-6a5c27257093 | user_id=None
+2026-03-12 15:02:59,343 | INFO | api | req_end | rid=8c787457-3c57-4770-93d5-58e0ffb0ed66 | status=200 | ms=1
+2026-03-12 15:02:59,345 | INFO | api | req_start | rid=b8e436d2-786f-48e0-876d-334ea8a74e17 | method=DELETE | path=/conversations/6ebf4c3e-d090-4b01-a326-6a5c27257093 | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 15:02:59,569 | INFO | httpx | HTTP Request: DELETE https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?conversation_id=eq.6ebf4c3e-d090-4b01-a326-6a5c27257093&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d "HTTP/2 200 OK"
+2026-03-12 15:02:59,781 | INFO | httpx | HTTP Request: DELETE https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?id=eq.6ebf4c3e-d090-4b01-a326-6a5c27257093&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d "HTTP/2 200 OK"
+2026-03-12 15:02:59,783 | INFO | api | req_end | rid=b8e436d2-786f-48e0-876d-334ea8a74e17 | status=200 | ms=437
+2026-03-12 15:03:39,247 | INFO | api | req_start | rid=644c61d1-a89c-46cf-9cfd-6a47b85093ae | method=OPTIONS | path=/conversations/1118e0ea-e417-4bbe-a8f3-317974c7d9ac/messages | user_id=None
+2026-03-12 15:03:39,248 | INFO | api | req_end | rid=644c61d1-a89c-46cf-9cfd-6a47b85093ae | status=200 | ms=0
+2026-03-12 15:03:39,248 | INFO | api | req_start | rid=963f24bd-075b-4bdc-88f5-b6b5347798d5 | method=GET | path=/conversations/1118e0ea-e417-4bbe-a8f3-317974c7d9ac/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 15:03:39,538 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.1118e0ea-e417-4bbe-a8f3-317974c7d9ac "HTTP/2 200 OK"
+2026-03-12 15:03:39,804 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.1118e0ea-e417-4bbe-a8f3-317974c7d9ac&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 15:03:39,825 | INFO | api | req_end | rid=963f24bd-075b-4bdc-88f5-b6b5347798d5 | status=200 | ms=577
+2026-03-12 15:03:52,926 | INFO | api | req_start | rid=b72336d6-642e-4d7b-847a-eca51ffc0e4d | method=OPTIONS | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=None
+2026-03-12 15:03:52,927 | INFO | api | req_end | rid=b72336d6-642e-4d7b-847a-eca51ffc0e4d | status=200 | ms=0
+2026-03-12 15:03:52,927 | INFO | api | req_start | rid=630c37e6-4fd3-460e-9b03-2444f943934a | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 15:03:53,166 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-12 15:03:53,376 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 15:03:53,385 | INFO | api | req_end | rid=630c37e6-4fd3-460e-9b03-2444f943934a | status=200 | ms=458
+2026-03-12 15:05:23,259 | INFO | api | req_start | rid=f6f8a281-dbb2-4868-a3fb-0ad8e66e48bc | method=OPTIONS | path=/chat | user_id=None
+2026-03-12 15:05:23,260 | INFO | api | req_end | rid=f6f8a281-dbb2-4868-a3fb-0ad8e66e48bc | status=200 | ms=1
+2026-03-12 15:05:23,261 | INFO | api | req_start | rid=5602196a-a328-4011-972a-f38fa99c4b89 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 15:05:23,261 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-12 15:05:23,261 | INFO | api | user_message_len=55
+2026-03-12 15:05:23,960 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-12 15:05:23,969 | INFO | api | rag_answer_start
+2026-03-12 15:05:23,969 | INFO | backend.rag.rag_engine | answer_start | q_len=55 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-12 15:05:25,430 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-12 15:05:25,479 | INFO | backend.rag.rag_engine | retrieve_done | q_len=55 | hits=5 | return_n=4 | ms=1509
+2026-03-12 15:05:25,481 | INFO | backend.rag.rag_engine | llm_invoke_start | context_chars=1804
+2026-03-12 15:05:36,214 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-12 15:05:36,220 | INFO | backend.rag.rag_engine | answer_done | total_ms=12251
+2026-03-12 15:05:36,220 | INFO | api | rag_answer_done | answer_len=237
+2026-03-12 15:05:36,480 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-12 15:05:36,480 | INFO | api | req_end | rid=5602196a-a328-4011-972a-f38fa99c4b89 | status=200 | ms=13219
+2026-03-12 16:52:21,928 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-12 16:52:21,930 | INFO | backend.rag.rag_engine | RAG init | top_k=5 final_k=4 max_context_chars=2200
+2026-03-12 16:52:50,864 | INFO | api | req_start | rid=a50ad7d7-0a47-4183-ad22-f8d6563f9726 | method=OPTIONS | path=/conversations | user_id=None
+2026-03-12 16:52:50,866 | INFO | api | req_end | rid=a50ad7d7-0a47-4183-ad22-f8d6563f9726 | status=200 | ms=2
+2026-03-12 16:52:50,869 | INFO | api | req_start | rid=c5d6473a-808d-4185-8620-a308cda8e0cb | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 16:52:51,507 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-12 16:52:51,510 | INFO | api | req_end | rid=c5d6473a-808d-4185-8620-a308cda8e0cb | status=200 | ms=640
+2026-03-12 16:52:52,346 | INFO | api | req_start | rid=5444f04f-c668-47ec-b11e-7275cc648faa | method=OPTIONS | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4/messages | user_id=None
+2026-03-12 16:52:52,347 | INFO | api | req_end | rid=5444f04f-c668-47ec-b11e-7275cc648faa | status=200 | ms=1
+2026-03-12 16:52:52,348 | INFO | api | req_start | rid=3ad2237b-8795-4cf3-af97-38ef9d784b25 | method=GET | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 16:52:52,564 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4 "HTTP/2 200 OK"
+2026-03-12 16:52:52,794 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 16:52:52,794 | INFO | api | req_end | rid=3ad2237b-8795-4cf3-af97-38ef9d784b25 | status=200 | ms=446
+2026-03-12 16:52:54,795 | INFO | api | req_start | rid=6914f828-3a34-4d49-8779-25c9e11ddca2 | method=OPTIONS | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=None
+2026-03-12 16:52:54,795 | INFO | api | req_end | rid=6914f828-3a34-4d49-8779-25c9e11ddca2 | status=200 | ms=0
+2026-03-12 16:52:54,797 | INFO | api | req_start | rid=b4ec1e72-c8fa-46fc-8707-7bc955569f86 | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 16:52:54,998 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-12 16:52:55,220 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 16:52:55,222 | INFO | api | req_end | rid=b4ec1e72-c8fa-46fc-8707-7bc955569f86 | status=200 | ms=424
+2026-03-12 16:52:59,668 | INFO | api | req_start | rid=7513bdcf-a884-4877-91ff-2336b9b3402d | method=OPTIONS | path=/chat | user_id=None
+2026-03-12 16:52:59,669 | INFO | api | req_end | rid=7513bdcf-a884-4877-91ff-2336b9b3402d | status=200 | ms=1
+2026-03-12 16:52:59,671 | INFO | api | req_start | rid=10cedfe0-28e0-4a30-a5f3-837c9516a20c | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 16:52:59,671 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-12 16:52:59,671 | INFO | api | user_message_len=55
+2026-03-12 16:52:59,900 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-12 16:52:59,902 | INFO | api | rag_answer_start
+2026-03-12 16:52:59,905 | INFO | backend.rag.rag_engine | answer_start | q_len=55 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-12 16:53:02,298 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-12 16:53:02,315 | INFO | backend.rag.rag_engine | retrieve_done | q_len=55 | hits=5 | return_n=4 | ms=2409
+2026-03-12 16:53:02,315 | INFO | backend.rag.rag_engine | llm_invoke_start | context_chars=1804
+2026-03-12 16:53:07,668 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-12 16:53:07,680 | INFO | backend.rag.rag_engine | answer_done | total_ms=7775
+2026-03-12 16:53:07,680 | INFO | api | rag_answer_done | answer_len=2
+2026-03-12 16:53:07,911 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-12 16:53:07,911 | INFO | api | req_end | rid=10cedfe0-28e0-4a30-a5f3-837c9516a20c | status=200 | ms=8240
+2026-03-12 16:56:44,477 | INFO | api | req_start | rid=3be20b0b-e2f7-4085-93f1-7b8f2802e11d | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 16:56:45,106 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-12 16:56:45,108 | INFO | api | req_end | rid=3be20b0b-e2f7-4085-93f1-7b8f2802e11d | status=200 | ms=631
+2026-03-12 16:56:46,381 | INFO | api | req_start | rid=7b085834-5f12-41d6-8ee4-4b6016d311e6 | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 16:56:46,592 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-12 16:56:46,811 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 16:56:46,814 | INFO | api | req_end | rid=7b085834-5f12-41d6-8ee4-4b6016d311e6 | status=200 | ms=433
+2026-03-12 16:56:51,429 | INFO | api | req_start | rid=ae94eda4-89df-4cf3-b0bc-0882240eec1f | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 16:56:51,431 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-12 16:56:51,432 | INFO | api | user_message_len=55
+2026-03-12 16:56:51,640 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-12 16:56:51,641 | INFO | api | rag_answer_start
+2026-03-12 16:56:51,642 | INFO | backend.rag.rag_engine | answer_start | q_len=55 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-12 16:56:51,644 | INFO | backend.rag.rag_engine | answer_cache_hit | key=answer::системийн алдаа доголдын журамд алдааг хэд ангилдаг вэ?::doc_search
+2026-03-12 16:56:51,645 | INFO | api | rag_answer_done | answer_len=2
+2026-03-12 16:56:51,850 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-12 16:56:51,851 | INFO | api | req_end | rid=ae94eda4-89df-4cf3-b0bc-0882240eec1f | status=200 | ms=422
+2026-03-12 17:00:04,452 | INFO | api | req_start | rid=54dc8dd5-f521-4243-b61c-854dd586b45b | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 17:00:04,817 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-12 17:00:04,819 | INFO | api | req_end | rid=54dc8dd5-f521-4243-b61c-854dd586b45b | status=200 | ms=367
+2026-03-12 17:00:06,057 | INFO | api | req_start | rid=d25bdd63-ea4e-4825-9856-84bec859fd6b | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 17:00:06,257 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-12 17:00:06,473 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 17:00:06,473 | INFO | api | req_end | rid=d25bdd63-ea4e-4825-9856-84bec859fd6b | status=200 | ms=416
+2026-03-12 17:00:06,473 | INFO | api | req_start | rid=bfd62d10-cbb3-42b6-a518-1b85018fb79b | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 17:00:06,691 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-12 17:00:06,890 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 17:00:06,890 | INFO | api | req_end | rid=bfd62d10-cbb3-42b6-a518-1b85018fb79b | status=200 | ms=417
+2026-03-12 17:00:10,511 | INFO | api | req_start | rid=c3b1e076-2c9e-454b-8cca-e56a19f22cf1 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 17:00:10,513 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-12 17:00:10,514 | INFO | api | user_message_len=55
+2026-03-12 17:00:10,720 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-12 17:00:10,721 | INFO | api | rag_answer_start
+2026-03-12 17:00:10,722 | INFO | backend.rag.rag_engine | answer_start | q_len=55 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-12 17:00:10,722 | INFO | backend.rag.rag_engine | answer_cache_hit | key=answer::системийн алдаа доголдын журамд алдааг хэд ангилдаг вэ?::doc_search
+2026-03-12 17:00:10,722 | INFO | api | rag_answer_done | answer_len=2
+2026-03-12 17:00:10,921 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-12 17:00:10,921 | INFO | api | req_end | rid=c3b1e076-2c9e-454b-8cca-e56a19f22cf1 | status=200 | ms=409
+2026-03-12 17:00:23,582 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-12 17:00:23,585 | INFO | backend.rag.rag_engine | RAG init | top_k=5 final_k=4 max_context_chars=2200
+2026-03-12 17:00:28,972 | INFO | api | req_start | rid=6e8e6ca0-9739-416e-9088-a4757e2125cb | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 17:00:29,213 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-12 17:00:29,216 | INFO | api | req_end | rid=6e8e6ca0-9739-416e-9088-a4757e2125cb | status=200 | ms=243
+2026-03-12 17:00:30,255 | INFO | api | req_start | rid=71950681-ff6e-4f64-add2-c3cfffd35fa7 | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 17:00:30,460 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-12 17:00:30,676 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 17:00:30,681 | INFO | api | req_end | rid=71950681-ff6e-4f64-add2-c3cfffd35fa7 | status=200 | ms=425
+2026-03-12 17:00:30,688 | INFO | api | req_start | rid=99e45993-233a-4d47-b6a2-aa76618134c9 | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 17:00:30,898 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-12 17:00:31,107 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-12 17:00:31,110 | INFO | api | req_end | rid=99e45993-233a-4d47-b6a2-aa76618134c9 | status=200 | ms=421
+2026-03-12 17:00:34,495 | INFO | api | req_start | rid=ab3f337d-1d78-430f-a4ea-db28308539d7 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-12 17:00:34,497 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-12 17:00:34,498 | INFO | api | user_message_len=55
+2026-03-12 17:00:34,719 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-12 17:00:34,721 | INFO | api | rag_answer_start
+2026-03-12 17:00:34,722 | INFO | backend.rag.rag_engine | answer_start | q_len=55 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-12 17:00:35,075 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-12 17:00:35,095 | INFO | backend.rag.rag_engine | retrieve_done | q_len=55 | hits=5 | return_n=4 | ms=372
+2026-03-12 17:00:35,099 | INFO | backend.rag.rag_engine | llm_invoke_start | context_chars=1804
+2026-03-12 17:00:47,090 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-12 17:00:47,102 | INFO | backend.rag.rag_engine | answer_done | total_ms=12380
+2026-03-12 17:00:47,106 | INFO | api | rag_answer_done | answer_len=287
+2026-03-12 17:00:47,323 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-12 17:00:47,323 | INFO | api | req_end | rid=ab3f337d-1d78-430f-a4ea-db28308539d7 | status=200 | ms=12827
+2026-03-16 11:25:31,407 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-16 11:25:31,407 | INFO | backend.rag.rag_engine | RAG init | top_k=8 final_k=5 max_context_chars=3200
+2026-03-16 11:26:58,671 | INFO | api | req_start | rid=be6200cc-3823-42b5-9a40-aeeabfb53374 | method=OPTIONS | path=/conversations | user_id=None
+2026-03-16 11:26:58,673 | INFO | api | req_end | rid=be6200cc-3823-42b5-9a40-aeeabfb53374 | status=200 | ms=1
+2026-03-16 11:26:58,674 | INFO | api | req_start | rid=881e322c-c0d9-46d7-a022-696e681c56cc | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-16 11:26:59,795 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-16 11:26:59,797 | INFO | api | req_end | rid=881e322c-c0d9-46d7-a022-696e681c56cc | status=200 | ms=1123
+2026-03-16 11:27:02,034 | INFO | api | req_start | rid=7ea490d4-2f86-4e86-a1da-308d56ca193d | method=OPTIONS | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4/messages | user_id=None
+2026-03-16 11:27:02,034 | INFO | api | req_end | rid=7ea490d4-2f86-4e86-a1da-308d56ca193d | status=200 | ms=0
+2026-03-16 11:27:02,037 | INFO | api | req_start | rid=6fa4aa00-ef4f-433b-95ae-85146f2293ea | method=GET | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-16 11:27:02,262 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4 "HTTP/2 200 OK"
+2026-03-16 11:27:02,485 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4&order=created_at.asc "HTTP/2 200 OK"
+2026-03-16 11:27:02,485 | INFO | api | req_end | rid=6fa4aa00-ef4f-433b-95ae-85146f2293ea | status=200 | ms=448
+2026-03-16 11:27:02,585 | INFO | api | req_start | rid=2e4ee632-7132-47a3-b354-b650b02632e5 | method=GET | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-16 11:27:02,804 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4 "HTTP/2 200 OK"
+2026-03-16 11:27:03,016 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4&order=created_at.asc "HTTP/2 200 OK"
+2026-03-16 11:27:03,023 | INFO | api | req_end | rid=2e4ee632-7132-47a3-b354-b650b02632e5 | status=200 | ms=437
+2026-03-16 11:27:08,178 | INFO | api | req_start | rid=b4102ca5-647f-46c3-9fcc-a3aaa32e333f | method=OPTIONS | path=/chat | user_id=None
+2026-03-16 11:27:08,180 | INFO | api | req_end | rid=b4102ca5-647f-46c3-9fcc-a3aaa32e333f | status=200 | ms=1
+2026-03-16 11:27:08,183 | INFO | api | req_start | rid=09a2b0ac-423a-4aea-8f2c-daa4d8447153 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-16 11:27:08,183 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-16 11:27:08,183 | INFO | api | user_message_len=30
+2026-03-16 11:27:08,430 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4 "HTTP/2 200 OK"
+2026-03-16 11:27:08,656 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-16 11:27:08,661 | INFO | api | rag_answer_start
+2026-03-16 11:27:08,661 | INFO | backend.rag.rag_engine | answer_start | q_len=30 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-16 11:27:09,000 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-16 11:27:09,149 | INFO | backend.rag.rag_engine | retrieve_done | q_len=30 | hits=8 | return_n=5 | ms=488
+2026-03-16 11:27:26,678 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-16 11:27:26,683 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=240 | ms=18021
+2026-03-16 11:27:26,686 | INFO | api | rag_answer_done | answer_len=240
+2026-03-16 11:27:26,941 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-16 11:27:26,941 | INFO | api | req_end | rid=09a2b0ac-423a-4aea-8f2c-daa4d8447153 | status=200 | ms=18758
+2026-03-16 11:27:26,949 | INFO | api | req_start | rid=c50a3e43-8ada-41cd-b200-876af1d5efce | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-16 11:27:27,172 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-16 11:27:27,174 | INFO | api | req_end | rid=c50a3e43-8ada-41cd-b200-876af1d5efce | status=200 | ms=225
+2026-03-16 11:28:03,066 | INFO | api | req_start | rid=916306c7-6ac8-41fd-92f3-809d180ccadb | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-16 11:28:03,067 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-16 11:28:03,067 | INFO | api | user_message_len=9
+2026-03-16 11:28:03,331 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4 "HTTP/2 200 OK"
+2026-03-16 11:28:03,551 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-16 11:28:03,551 | INFO | api | rag_answer_start
+2026-03-16 11:28:03,551 | INFO | backend.rag.rag_engine | answer_start | q_len=9 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-16 11:28:03,890 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-16 11:28:03,959 | INFO | backend.rag.rag_engine | retrieve_done | q_len=9 | hits=8 | return_n=5 | ms=407
+2026-03-16 11:28:23,781 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-16 11:28:23,782 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=401 | ms=20231
+2026-03-16 11:28:23,784 | INFO | api | rag_answer_done | answer_len=401
+2026-03-16 11:28:24,009 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-16 11:28:24,013 | INFO | api | req_end | rid=916306c7-6ac8-41fd-92f3-809d180ccadb | status=200 | ms=20946
+2026-03-16 11:28:24,024 | INFO | api | req_start | rid=7aee6039-550a-4d8b-8713-7bc08c84746a | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-16 11:28:24,233 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-16 11:28:24,236 | INFO | api | req_end | rid=7aee6039-550a-4d8b-8713-7bc08c84746a | status=200 | ms=212
+2026-03-17 14:07:36,714 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 14:07:36,719 | INFO | backend.rag.rag_engine | RAG init | top_k=8 final_k=5 max_context_chars=3200
+2026-03-17 14:08:03,607 | INFO | api | req_start | rid=2ca9e2e3-55ee-4f2a-9b20-0f02c8ac9243 | method=OPTIONS | path=/conversations | user_id=None
+2026-03-17 14:08:03,607 | INFO | api | req_end | rid=2ca9e2e3-55ee-4f2a-9b20-0f02c8ac9243 | status=200 | ms=0
+2026-03-17 14:08:03,612 | INFO | api | req_start | rid=5008a48a-b27e-4a65-8802-fa1af0bc3d26 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:08:04,524 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 14:08:04,524 | INFO | api | req_end | rid=5008a48a-b27e-4a65-8802-fa1af0bc3d26 | status=200 | ms=911
+2026-03-17 14:08:07,018 | INFO | api | req_start | rid=b5d868af-bccd-40aa-bb6c-2b6d207a7e55 | method=OPTIONS | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=None
+2026-03-17 14:08:07,019 | INFO | api | req_end | rid=b5d868af-bccd-40aa-bb6c-2b6d207a7e55 | status=200 | ms=0
+2026-03-17 14:08:07,021 | INFO | api | req_start | rid=fda5df0d-c63a-48b1-95e0-c91a2db5e488 | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:08:07,243 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:08:07,468 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-17 14:08:07,470 | INFO | api | req_end | rid=fda5df0d-c63a-48b1-95e0-c91a2db5e488 | status=200 | ms=448
+2026-03-17 14:08:11,881 | INFO | api | req_start | rid=89e0db9e-88ef-4a91-ac5a-5fa6576a1e73 | method=OPTIONS | path=/chat | user_id=None
+2026-03-17 14:08:11,883 | INFO | api | req_end | rid=89e0db9e-88ef-4a91-ac5a-5fa6576a1e73 | status=200 | ms=1
+2026-03-17 14:08:11,884 | INFO | api | req_start | rid=11bb8a1f-58de-4c19-9028-aebcf8a4f24e | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:08:11,885 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-17 14:08:11,885 | INFO | api | user_message_len=55
+2026-03-17 14:08:12,092 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:08:12,314 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:08:12,314 | INFO | api | rag_answer_start
+2026-03-17 14:08:12,314 | INFO | backend.rag.rag_engine | answer_start | q_len=55 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-17 14:08:14,696 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 14:08:14,786 | INFO | backend.rag.rag_engine | retrieve_done | q_len=55 | hits=8 | return_n=5 | ms=2472
+2026-03-17 14:08:29,363 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-17 14:08:29,364 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=613 | ms=17049
+2026-03-17 14:08:29,364 | INFO | api | rag_answer_done | answer_len=613
+2026-03-17 14:08:29,594 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:08:29,594 | INFO | api | req_end | rid=11bb8a1f-58de-4c19-9028-aebcf8a4f24e | status=200 | ms=17709
+2026-03-17 14:08:29,598 | INFO | api | req_start | rid=e62f569f-8b59-4b98-8efa-8f4568227df1 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:08:29,804 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 14:08:29,804 | INFO | api | req_end | rid=e62f569f-8b59-4b98-8efa-8f4568227df1 | status=200 | ms=205
+2026-03-17 14:30:25,623 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 14:30:25,625 | INFO | backend.rag.rag_engine | RAG init | top_k=8 final_k=5 max_context_chars=3200
+2026-03-17 14:30:35,175 | INFO | api | req_start | rid=7418e09f-2dea-44a2-a7e7-3beaba11a2e3 | method=OPTIONS | path=/conversations | user_id=None
+2026-03-17 14:30:35,177 | INFO | api | req_end | rid=7418e09f-2dea-44a2-a7e7-3beaba11a2e3 | status=200 | ms=1
+2026-03-17 14:30:35,179 | INFO | api | req_start | rid=41a82acc-7a85-4274-82be-0d06d04d2f0c | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:30:36,226 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 14:30:36,229 | INFO | api | req_end | rid=41a82acc-7a85-4274-82be-0d06d04d2f0c | status=200 | ms=1049
+2026-03-17 14:30:37,707 | INFO | api | req_start | rid=4aad5314-a759-4263-a80b-1e8d49b4a494 | method=OPTIONS | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=None
+2026-03-17 14:30:37,708 | INFO | api | req_end | rid=4aad5314-a759-4263-a80b-1e8d49b4a494 | status=200 | ms=1
+2026-03-17 14:30:37,711 | INFO | api | req_start | rid=18073966-f1ea-4902-bcef-a227eab4d188 | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:30:37,995 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:30:38,339 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-17 14:30:38,344 | INFO | api | req_end | rid=18073966-f1ea-4902-bcef-a227eab4d188 | status=200 | ms=632
+2026-03-17 14:30:38,347 | INFO | api | req_start | rid=80f010e3-6c5a-4d0f-bf58-961e397cd861 | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:30:38,603 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:30:38,844 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-17 14:30:38,852 | INFO | api | req_end | rid=80f010e3-6c5a-4d0f-bf58-961e397cd861 | status=200 | ms=505
+2026-03-17 14:30:38,855 | INFO | api | req_start | rid=34051402-105f-4362-9648-b484933d711f | method=GET | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:30:39,109 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:30:39,366 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&order=created_at.asc "HTTP/2 200 OK"
+2026-03-17 14:30:39,374 | INFO | api | req_end | rid=34051402-105f-4362-9648-b484933d711f | status=200 | ms=518
+2026-03-17 14:30:42,251 | INFO | api | req_start | rid=3aca882d-4ea7-44e2-98ab-1f7d868ea124 | method=OPTIONS | path=/chat | user_id=None
+2026-03-17 14:30:42,252 | INFO | api | req_end | rid=3aca882d-4ea7-44e2-98ab-1f7d868ea124 | status=200 | ms=0
+2026-03-17 14:30:42,254 | INFO | api | req_start | rid=ab5e05c9-f251-4972-bab4-b42327a272e8 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:30:42,255 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-17 14:30:42,255 | INFO | api | user_message_len=55
+2026-03-17 14:30:42,515 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:30:42,781 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:30:42,782 | INFO | api | rag_answer_start
+2026-03-17 14:30:42,783 | INFO | backend.rag.rag_engine | answer_start | q_len=55 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-17 14:30:43,819 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 14:30:43,866 | INFO | backend.rag.rag_engine | retrieve_done | q_len=55 | hits=8 | return_n=5 | ms=1082
+2026-03-17 14:30:57,180 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-17 14:30:57,188 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=329 | ms=14404
+2026-03-17 14:30:57,191 | INFO | api | rag_answer_done | answer_len=329
+2026-03-17 14:30:57,705 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:30:57,707 | INFO | api | req_end | rid=ab5e05c9-f251-4972-bab4-b42327a272e8 | status=200 | ms=15453
+2026-03-17 14:30:57,711 | INFO | api | req_start | rid=ee39441e-9298-41ab-af96-fde4cafbd351 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:30:57,962 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 14:30:57,965 | INFO | api | req_end | rid=ee39441e-9298-41ab-af96-fde4cafbd351 | status=200 | ms=253
+2026-03-17 14:54:43,924 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 14:54:43,926 | INFO | backend.rag.rag_engine | RAG init | top_k=8 final_k=5 max_context_chars=3200
+2026-03-17 14:55:01,790 | INFO | api | req_start | rid=86c1e786-3044-475c-8c6e-50f79428e0c4 | method=OPTIONS | path=/chat | user_id=None
+2026-03-17 14:55:01,791 | INFO | api | req_end | rid=86c1e786-3044-475c-8c6e-50f79428e0c4 | status=200 | ms=1
+2026-03-17 14:55:01,793 | INFO | api | req_start | rid=394d580d-9aa1-4bf6-9219-2ddc479774a9 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:55:01,798 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-17 14:55:01,799 | INFO | api | user_message_len=23
+2026-03-17 14:55:03,259 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:55:03,550 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:55:03,553 | INFO | api | rag_answer_start
+2026-03-17 14:55:03,554 | INFO | backend.rag.rag_engine | answer_start | q_len=23 | route=count_rules | needs_retrieval=False | needs_rerank=False
+2026-03-17 14:55:04,788 | INFO | api | rag_answer_done | answer_len=38
+2026-03-17 14:55:05,025 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:55:05,029 | INFO | api | req_end | rid=394d580d-9aa1-4bf6-9219-2ddc479774a9 | status=200 | ms=3235
+2026-03-17 14:55:05,031 | INFO | api | req_start | rid=ebb224ea-a226-4ea5-9019-09ac65840670 | method=OPTIONS | path=/conversations | user_id=None
+2026-03-17 14:55:05,032 | INFO | api | req_end | rid=ebb224ea-a226-4ea5-9019-09ac65840670 | status=200 | ms=0
+2026-03-17 14:55:05,034 | INFO | api | req_start | rid=c5b63f56-4e26-4331-812c-a269dc990f85 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:55:05,274 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 14:55:05,282 | INFO | api | req_end | rid=c5b63f56-4e26-4331-812c-a269dc990f85 | status=200 | ms=247
+2026-03-17 14:55:19,434 | INFO | api | req_start | rid=1c9c58b3-4b25-4b4c-b409-fea8081ce318 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:55:19,436 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-17 14:55:19,437 | INFO | api | user_message_len=19
+2026-03-17 14:55:19,683 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:55:19,915 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:55:19,918 | INFO | api | rag_answer_start
+2026-03-17 14:55:19,918 | INFO | backend.rag.rag_engine | answer_start | q_len=19 | route=list_rules | needs_retrieval=False | needs_rerank=False
+2026-03-17 14:55:19,935 | INFO | api | rag_answer_done | answer_len=239
+2026-03-17 14:55:20,156 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:55:20,157 | INFO | api | req_end | rid=1c9c58b3-4b25-4b4c-b409-fea8081ce318 | status=200 | ms=723
+2026-03-17 14:55:20,160 | INFO | api | req_start | rid=40d73785-c429-4bc0-979e-b39a151efa66 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:55:20,396 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 14:55:20,397 | INFO | api | req_end | rid=40d73785-c429-4bc0-979e-b39a151efa66 | status=200 | ms=236
+2026-03-17 14:55:27,681 | INFO | api | req_start | rid=013281fe-0525-4655-a9cf-aa3c09f66638 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:55:27,684 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-17 14:55:27,688 | INFO | api | user_message_len=14
+2026-03-17 14:55:27,945 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:55:28,182 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:55:28,183 | INFO | api | rag_answer_start
+2026-03-17 14:55:28,184 | INFO | backend.rag.rag_engine | answer_start | q_len=14 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-17 14:55:28,532 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 14:55:28,555 | INFO | backend.rag.rag_engine | retrieve_done | q_len=14 | hits=8 | return_n=5 | ms=369
+2026-03-17 14:55:47,915 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-17 14:55:47,920 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=258 | ms=19736
+2026-03-17 14:55:47,920 | INFO | api | rag_answer_done | answer_len=258
+2026-03-17 14:55:48,158 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:55:48,158 | INFO | api | req_end | rid=013281fe-0525-4655-a9cf-aa3c09f66638 | status=200 | ms=20477
+2026-03-17 14:55:48,171 | INFO | api | req_start | rid=5241f93f-d8a6-44b9-8dd9-3988846596a2 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:55:48,408 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 14:55:48,417 | INFO | api | req_end | rid=5241f93f-d8a6-44b9-8dd9-3988846596a2 | status=200 | ms=246
+2026-03-17 14:56:14,789 | INFO | api | req_start | rid=2d3b8e40-683d-4aa8-a1e3-74b8355e8ee8 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:56:14,796 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-17 14:56:14,797 | INFO | api | user_message_len=19
+2026-03-17 14:56:15,043 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:56:15,262 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:56:15,264 | INFO | api | rag_answer_start
+2026-03-17 14:56:15,267 | INFO | backend.rag.rag_engine | answer_start | q_len=19 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-17 14:56:15,989 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 14:56:16,009 | INFO | backend.rag.rag_engine | retrieve_done | q_len=19 | hits=8 | return_n=5 | ms=740
+2026-03-17 14:56:27,692 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-17 14:56:27,694 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=209 | ms=12427
+2026-03-17 14:56:27,694 | INFO | api | rag_answer_done | answer_len=209
+2026-03-17 14:56:27,922 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:56:27,922 | INFO | api | req_end | rid=2d3b8e40-683d-4aa8-a1e3-74b8355e8ee8 | status=200 | ms=13133
+2026-03-17 14:56:27,932 | INFO | api | req_start | rid=d4ff5894-d917-4859-a77f-1da2425d67fc | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:56:28,142 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 14:56:28,142 | INFO | api | req_end | rid=d4ff5894-d917-4859-a77f-1da2425d67fc | status=200 | ms=210
+2026-03-17 14:56:47,603 | INFO | api | req_start | rid=2a53e674-be81-4260-b865-5af935dec0bb | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:56:47,605 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-17 14:56:47,607 | INFO | api | user_message_len=17
+2026-03-17 14:56:47,835 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 14:56:48,057 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:56:48,059 | INFO | api | rag_answer_start
+2026-03-17 14:56:48,059 | INFO | backend.rag.rag_engine | answer_start | q_len=17 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-17 14:56:49,188 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 14:56:49,242 | INFO | backend.rag.rag_engine | retrieve_done | q_len=17 | hits=8 | return_n=5 | ms=1181
+2026-03-17 14:57:25,584 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-17 14:57:25,584 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=716 | ms=37524
+2026-03-17 14:57:25,600 | INFO | api | rag_answer_done | answer_len=716
+2026-03-17 14:57:25,849 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 14:57:25,849 | INFO | api | req_end | rid=2a53e674-be81-4260-b865-5af935dec0bb | status=200 | ms=38245
+2026-03-17 14:57:25,849 | INFO | api | req_start | rid=bfcf886f-0065-4680-81a6-1b126ce05986 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 14:57:26,069 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 14:57:26,069 | INFO | api | req_end | rid=bfcf886f-0065-4680-81a6-1b126ce05986 | status=200 | ms=220
+2026-03-17 15:40:19,670 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 15:40:19,679 | INFO | backend.rag.rag_engine | RAG init | top_k=5 final_k=3 max_context_chars=1800
+2026-03-17 15:40:30,562 | INFO | api | req_start | rid=6903e8cb-0898-46dd-b461-ccc8cf092859 | method=OPTIONS | path=/conversations | user_id=None
+2026-03-17 15:40:30,563 | INFO | api | req_end | rid=6903e8cb-0898-46dd-b461-ccc8cf092859 | status=200 | ms=3
+2026-03-17 15:40:30,567 | INFO | api | req_start | rid=ada29063-d69c-4186-8a92-4bb79324ca8d | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:40:31,080 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 15:40:31,083 | INFO | api | req_end | rid=ada29063-d69c-4186-8a92-4bb79324ca8d | status=200 | ms=515
+2026-03-17 15:40:33,072 | INFO | api | req_start | rid=a28b39bc-f478-44c8-a0f3-71f0b14dd24d | method=OPTIONS | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4/messages | user_id=None
+2026-03-17 15:40:33,073 | INFO | api | req_end | rid=a28b39bc-f478-44c8-a0f3-71f0b14dd24d | status=200 | ms=1
+2026-03-17 15:40:33,073 | INFO | api | req_start | rid=d7b67dd6-2c4f-44b9-9666-e511b849470a | method=GET | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:40:33,319 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4 "HTTP/2 200 OK"
+2026-03-17 15:40:33,582 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4&order=created_at.asc "HTTP/2 200 OK"
+2026-03-17 15:40:33,582 | INFO | api | req_end | rid=d7b67dd6-2c4f-44b9-9666-e511b849470a | status=200 | ms=509
+2026-03-17 15:40:44,633 | INFO | api | req_start | rid=86560a23-b390-4a00-acc3-3164690cb87d | method=OPTIONS | path=/chat | user_id=None
+2026-03-17 15:40:44,634 | INFO | api | req_end | rid=86560a23-b390-4a00-acc3-3164690cb87d | status=200 | ms=2
+2026-03-17 15:40:44,636 | INFO | api | req_start | rid=e754d893-1ad9-4f49-a4b9-c2baad6ea481 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:40:44,636 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-17 15:40:44,636 | INFO | api | user_message_len=9
+2026-03-17 15:40:44,875 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4 "HTTP/2 200 OK"
+2026-03-17 15:40:45,095 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 15:40:45,110 | INFO | api | rag_answer_start
+2026-03-17 15:40:45,110 | INFO | backend.rag.rag_engine | answer_start | q_len=9 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-17 15:40:45,459 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 15:40:45,475 | INFO | backend.rag.rag_engine | retrieve_done | q_len=9 | hits=5 | return_n=3 | ms=365
+2026-03-17 15:41:00,583 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-17 15:41:00,587 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=182 | ms=15477
+2026-03-17 15:41:00,587 | INFO | api | rag_answer_done | answer_len=182
+2026-03-17 15:41:00,838 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 15:41:00,838 | INFO | api | req_end | rid=e754d893-1ad9-4f49-a4b9-c2baad6ea481 | status=200 | ms=16202
+2026-03-17 15:41:00,849 | INFO | api | req_start | rid=47206866-4260-4a10-8da6-7af7a4fd7e90 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:41:01,051 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 15:41:01,051 | INFO | api | req_end | rid=47206866-4260-4a10-8da6-7af7a4fd7e90 | status=200 | ms=213
+2026-03-17 15:41:15,727 | INFO | api | req_start | rid=1288f8f4-4e64-4d4f-a197-af231cd4f9fb | method=OPTIONS | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4 | user_id=None
+2026-03-17 15:41:15,728 | INFO | api | req_end | rid=1288f8f4-4e64-4d4f-a197-af231cd4f9fb | status=200 | ms=1
+2026-03-17 15:41:15,730 | INFO | api | req_start | rid=aa9b081f-4808-4e41-be26-6afbe7538de1 | method=DELETE | path=/conversations/5f1fabae-2608-4f50-9d69-efae687ca6b4 | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:41:15,967 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4 "HTTP/2 200 OK"
+2026-03-17 15:41:16,184 | INFO | httpx | HTTP Request: DELETE https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?conversation_id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d "HTTP/2 200 OK"
+2026-03-17 15:41:16,399 | INFO | httpx | HTTP Request: DELETE https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?id=eq.5f1fabae-2608-4f50-9d69-efae687ca6b4&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d "HTTP/2 200 OK"
+2026-03-17 15:41:16,401 | INFO | api | req_end | rid=aa9b081f-4808-4e41-be26-6afbe7538de1 | status=200 | ms=671
+2026-03-17 15:41:18,939 | INFO | api | req_start | rid=869946f9-b74d-4b7b-bd88-dcedfea073b0 | method=OPTIONS | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61 | user_id=None
+2026-03-17 15:41:18,940 | INFO | api | req_end | rid=869946f9-b74d-4b7b-bd88-dcedfea073b0 | status=200 | ms=1
+2026-03-17 15:41:18,942 | INFO | api | req_start | rid=a626d38f-1cb6-47e3-8db7-028e1194433a | method=DELETE | path=/conversations/100a462b-ca84-4c56-8a0e-ea5e75be5d61 | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:41:19,155 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61 "HTTP/2 200 OK"
+2026-03-17 15:41:19,388 | INFO | httpx | HTTP Request: DELETE https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?conversation_id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d "HTTP/2 200 OK"
+2026-03-17 15:41:19,597 | INFO | httpx | HTTP Request: DELETE https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?id=eq.100a462b-ca84-4c56-8a0e-ea5e75be5d61&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d "HTTP/2 200 OK"
+2026-03-17 15:41:19,597 | INFO | api | req_end | rid=a626d38f-1cb6-47e3-8db7-028e1194433a | status=200 | ms=655
+2026-03-17 15:41:22,257 | INFO | api | req_start | rid=e03333a9-d217-41f5-af16-f95cc6520430 | method=OPTIONS | path=/conversations/1118e0ea-e417-4bbe-a8f3-317974c7d9ac | user_id=None
+2026-03-17 15:41:22,258 | INFO | api | req_end | rid=e03333a9-d217-41f5-af16-f95cc6520430 | status=200 | ms=1
+2026-03-17 15:41:22,260 | INFO | api | req_start | rid=63a51584-9c93-41c5-a78b-5f9f6d89a25d | method=DELETE | path=/conversations/1118e0ea-e417-4bbe-a8f3-317974c7d9ac | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:41:22,493 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.1118e0ea-e417-4bbe-a8f3-317974c7d9ac "HTTP/2 200 OK"
+2026-03-17 15:41:22,709 | INFO | httpx | HTTP Request: DELETE https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?conversation_id=eq.1118e0ea-e417-4bbe-a8f3-317974c7d9ac&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d "HTTP/2 200 OK"
+2026-03-17 15:41:22,923 | INFO | httpx | HTTP Request: DELETE https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?id=eq.1118e0ea-e417-4bbe-a8f3-317974c7d9ac&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d "HTTP/2 200 OK"
+2026-03-17 15:41:22,925 | INFO | api | req_end | rid=63a51584-9c93-41c5-a78b-5f9f6d89a25d | status=200 | ms=664
+2026-03-17 15:41:29,505 | INFO | api | req_start | rid=4726a08d-9cf9-4844-86bc-c957f1be2d4e | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:41:29,506 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=False
+2026-03-17 15:41:29,506 | INFO | api | user_message_len=22
+2026-03-17 15:41:29,726 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations "HTTP/2 201 Created"
+2026-03-17 15:41:29,726 | INFO | api | conversation_created | conversation_id=360c7a88-c785-4dd1-a4e5-a5517566180f
+2026-03-17 15:41:29,953 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 15:41:29,955 | INFO | api | rag_answer_start
+2026-03-17 15:41:29,957 | INFO | backend.rag.rag_engine | answer_start | q_len=22 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-17 15:41:30,451 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 15:41:30,508 | INFO | backend.rag.rag_engine | retrieve_done | q_len=22 | hits=5 | return_n=3 | ms=550
+2026-03-17 15:41:54,813 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-17 15:41:54,816 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=343 | ms=24858
+2026-03-17 15:41:54,817 | INFO | api | rag_answer_done | answer_len=343
+2026-03-17 15:41:55,042 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 15:41:55,042 | INFO | api | req_end | rid=4726a08d-9cf9-4844-86bc-c957f1be2d4e | status=200 | ms=25537
+2026-03-17 15:41:55,042 | INFO | api | req_start | rid=254b0ab8-32b9-4662-b624-5688d0c4b999 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:41:55,260 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 15:41:55,260 | INFO | api | req_end | rid=254b0ab8-32b9-4662-b624-5688d0c4b999 | status=200 | ms=217
+2026-03-17 15:42:15,280 | INFO | api | req_start | rid=69827e8c-b041-430e-bde3-f7ff769ffedb | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:42:15,283 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-17 15:42:15,283 | INFO | api | user_message_len=17
+2026-03-17 15:42:15,524 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.360c7a88-c785-4dd1-a4e5-a5517566180f "HTTP/2 200 OK"
+2026-03-17 15:42:15,749 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 15:42:15,749 | INFO | api | rag_answer_start
+2026-03-17 15:42:15,749 | INFO | backend.rag.rag_engine | answer_start | q_len=17 | route=list_rules | needs_retrieval=False | needs_rerank=False
+2026-03-17 15:42:15,760 | INFO | api | rag_answer_done | answer_len=239
+2026-03-17 15:42:15,962 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 15:42:15,974 | INFO | api | req_end | rid=69827e8c-b041-430e-bde3-f7ff769ffedb | status=200 | ms=693
+2026-03-17 15:42:15,976 | INFO | api | req_start | rid=c747ef1b-e31f-4a51-9be9-f850b8017b7a | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:42:16,176 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 15:42:16,176 | INFO | api | req_end | rid=c747ef1b-e31f-4a51-9be9-f850b8017b7a | status=200 | ms=199
+2026-03-17 15:42:35,628 | INFO | api | req_start | rid=febdf907-549a-4fb5-b8a7-8b5beb6dd045 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:42:35,628 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-17 15:42:35,631 | INFO | api | user_message_len=39
+2026-03-17 15:42:36,186 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.360c7a88-c785-4dd1-a4e5-a5517566180f "HTTP/2 200 OK"
+2026-03-17 15:42:36,491 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 15:42:36,491 | INFO | api | rag_answer_start
+2026-03-17 15:42:36,491 | INFO | backend.rag.rag_engine | answer_start | q_len=39 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-17 15:42:37,413 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-17 15:42:37,429 | INFO | backend.rag.rag_engine | retrieve_done | q_len=39 | hits=5 | return_n=3 | ms=922
+2026-03-17 15:42:54,282 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-17 15:42:54,283 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=202 | ms=17792
+2026-03-17 15:42:54,288 | INFO | api | rag_answer_done | answer_len=202
+2026-03-17 15:42:54,558 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-17 15:42:54,569 | INFO | api | req_end | rid=febdf907-549a-4fb5-b8a7-8b5beb6dd045 | status=200 | ms=18941
+2026-03-17 15:42:54,578 | INFO | api | req_start | rid=00d66033-ca2b-4955-8e71-babd0318fded | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-17 15:42:54,858 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-17 15:42:54,863 | INFO | api | req_end | rid=00d66033-ca2b-4955-8e71-babd0318fded | status=200 | ms=285
+2026-03-19 15:15:28,038 | ERROR | neo4j.pool | Unable to retrieve routing information
+2026-03-19 15:19:08,925 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-19 15:19:08,927 | INFO | backend.rag.rag_engine | RAG init | top_k=5 final_k=3 max_context_chars=1800
+2026-03-19 15:19:32,685 | INFO | api | req_start | rid=54b73bf4-1229-4cf1-b0f7-8be9c83181cf | method=OPTIONS | path=/conversations | user_id=None
+2026-03-19 15:19:32,689 | INFO | api | req_end | rid=54b73bf4-1229-4cf1-b0f7-8be9c83181cf | status=200 | ms=4
+2026-03-19 15:19:32,689 | INFO | api | req_start | rid=e9fcfa32-1787-4e75-bd99-92cbd2585036 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-19 15:19:33,892 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-19 15:19:33,893 | INFO | api | req_end | rid=e9fcfa32-1787-4e75-bd99-92cbd2585036 | status=200 | ms=1204
+2026-03-19 15:19:34,764 | INFO | api | req_start | rid=6b5a8582-b4ea-434e-91f8-791295c5b245 | method=OPTIONS | path=/conversations/360c7a88-c785-4dd1-a4e5-a5517566180f/messages | user_id=None
+2026-03-19 15:19:34,764 | INFO | api | req_end | rid=6b5a8582-b4ea-434e-91f8-791295c5b245 | status=200 | ms=0
+2026-03-19 15:19:34,764 | INFO | api | req_start | rid=14c1bada-4988-41f1-a27d-711b8eaac81d | method=GET | path=/conversations/360c7a88-c785-4dd1-a4e5-a5517566180f/messages | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-19 15:19:34,980 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.360c7a88-c785-4dd1-a4e5-a5517566180f "HTTP/2 200 OK"
+2026-03-19 15:19:35,225 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages?select=%2A&conversation_id=eq.360c7a88-c785-4dd1-a4e5-a5517566180f&order=created_at.asc "HTTP/2 200 OK"
+2026-03-19 15:19:35,227 | INFO | api | req_end | rid=14c1bada-4988-41f1-a27d-711b8eaac81d | status=200 | ms=463
+2026-03-19 15:19:39,815 | INFO | api | req_start | rid=902e216e-08a2-4bf6-9274-b5d8c006dd40 | method=OPTIONS | path=/chat | user_id=None
+2026-03-19 15:19:39,816 | INFO | api | req_end | rid=902e216e-08a2-4bf6-9274-b5d8c006dd40 | status=200 | ms=1
+2026-03-19 15:19:39,817 | INFO | api | req_start | rid=79b7b080-5b54-4404-aed8-1f8de1802b55 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-19 15:19:39,817 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-19 15:19:39,817 | INFO | api | user_message_len=39
+2026-03-19 15:19:40,036 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.360c7a88-c785-4dd1-a4e5-a5517566180f "HTTP/2 200 OK"
+2026-03-19 15:19:40,263 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-19 15:19:40,263 | INFO | api | rag_answer_start
+2026-03-19 15:19:40,263 | INFO | backend.rag.rag_engine | answer_start | q_len=39 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-19 15:19:40,798 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-19 15:19:41,123 | INFO | backend.rag.rag_engine | retrieve_done | q_len=39 | hits=5 | return_n=3 | ms=860
+2026-03-19 15:19:50,450 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-19 15:19:50,459 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=220 | ms=10196
+2026-03-19 15:19:50,463 | INFO | api | rag_answer_done | answer_len=220
+2026-03-19 15:19:50,678 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-19 15:19:50,678 | INFO | api | req_end | rid=79b7b080-5b54-4404-aed8-1f8de1802b55 | status=200 | ms=10861
+2026-03-19 15:19:50,695 | INFO | api | req_start | rid=848054ff-82b8-454a-bb98-5f1308a98774 | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-19 15:19:50,912 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-19 15:19:50,913 | INFO | api | req_end | rid=848054ff-82b8-454a-bb98-5f1308a98774 | status=200 | ms=217
+2026-03-19 15:20:19,956 | INFO | api | req_start | rid=8bf8aa12-5e9b-4b2b-8004-89c98c7a5c42 | method=POST | path=/chat | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-19 15:20:19,960 | INFO | api | /chat called | user_id=769a672a-f4e5-4561-934b-5f8284761b1d | has_conversation_id=True
+2026-03-19 15:20:19,960 | INFO | api | user_message_len=18
+2026-03-19 15:20:20,178 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=id%2Cuser_id&id=eq.360c7a88-c785-4dd1-a4e5-a5517566180f "HTTP/2 200 OK"
+2026-03-19 15:20:20,406 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-19 15:20:20,406 | INFO | api | rag_answer_start
+2026-03-19 15:20:20,412 | INFO | backend.rag.rag_engine | answer_start | q_len=18 | route=doc_search | needs_retrieval=True | needs_rerank=False
+2026-03-19 15:20:22,652 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-03-19 15:20:22,682 | INFO | backend.rag.rag_engine | retrieve_done | q_len=18 | hits=5 | return_n=3 | ms=2270
+2026-03-19 15:20:40,437 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-19 15:20:40,437 | INFO | backend.rag.rag_engine | answer_done | route=doc_search | answer_len=879 | ms=20025
+2026-03-19 15:20:40,442 | INFO | api | rag_answer_done | answer_len=879
+2026-03-19 15:20:40,951 | INFO | httpx | HTTP Request: POST https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/messages "HTTP/2 201 Created"
+2026-03-19 15:20:40,953 | INFO | api | req_end | rid=8bf8aa12-5e9b-4b2b-8004-89c98c7a5c42 | status=200 | ms=20996
+2026-03-19 15:20:40,955 | INFO | api | req_start | rid=0d58500f-8b34-4505-8239-5963a5507b3c | method=GET | path=/conversations | user_id=769a672a-f4e5-4561-934b-5f8284761b1d
+2026-03-19 15:20:41,181 | INFO | httpx | HTTP Request: GET https://sahsafspgynnafpdsxhp.supabase.co/rest/v1/conversations?select=%2A&user_id=eq.769a672a-f4e5-4561-934b-5f8284761b1d&order=created_at.desc "HTTP/2 200 OK"
+2026-03-19 15:20:41,181 | INFO | api | req_end | rid=0d58500f-8b34-4505-8239-5963a5507b3c | status=200 | ms=225

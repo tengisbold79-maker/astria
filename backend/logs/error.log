@@ -261,3 +261,4 @@ Traceback (most recent call last):
   File "C:\Users\tengisbold\AppData\Local\Programs\Python\Python310\lib\site-packages\neo4j\_sync\io\_common.py", line 263, in on_failure
     raise self._hydrate_error(metadata)
 neo4j.exceptions.ClientError: {code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: Index query vector has 1536 dimensions, but indexed vectors have 3072.}
+2026-03-19 15:15:28,038 | ERROR | neo4j.pool | Unable to retrieve routing information

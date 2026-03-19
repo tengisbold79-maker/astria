@@ -10,7 +10,6 @@ from dotenv import load_dotenv
 from supabase import create_client, Client
 
 from backend.rag.rag_engine import AstriaRAGEngine
-
 from backend.core.logging_config import setup_logging, get_logger
 
 setup_logging()
@@ -25,21 +24,25 @@ if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
     raise RuntimeError("SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY тохируулаагүй байна.")
 
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
-
 engine = AstriaRAGEngine()
 
 app = FastAPI(title="ASTRIA AI Backend")
 
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],       
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-# ---------- Request/Response logging (safe, no business logic change) ----------
 @app.middleware("http")
 async def _log_requests(request: Request, call_next):
     rid = request.headers.get("x-request-id") or str(uuid.uuid4())
@@ -72,6 +75,7 @@ async def _log_requests(request: Request, call_next):
         pass
     return response
 
+
 class ChatRequest(BaseModel):
     conversation_id: Optional[str] = None
     message: str
@@ -93,14 +97,25 @@ class ConversationOut(BaseModel):
 class ConversationUpdate(BaseModel):
     title: str
 
+
+HAMTDAA_USER_NAMESPACE = uuid.UUID("8f5e1ae4-b1a4-4d0f-bb5b-7cc15f5d8bb4")
+
+
+def normalize_user_id(raw_user_id: str) -> str:
+    try:
+        return str(uuid.UUID(raw_user_id))
+    except ValueError:
+        return str(uuid.uuid5(HAMTDAA_USER_NAMESPACE, raw_user_id))
+
+
 def get_user_id(x_user_id: Optional[str]) -> str:
     if not x_user_id:
         raise HTTPException(status_code=400, detail="X-User-Id header алга байна.")
-    return x_user_id
+    return normalize_user_id(x_user_id)
 
 
 def create_conversation(user_id: str, first_message: str) -> str:
-    title = first_message.strip().split("\n")[0][:60]
+    title = (first_message or "").strip().split("\n")[0][:60] or "Untitled chat"
 
     resp = (
         supabase.table("conversations")
@@ -112,9 +127,7 @@ def create_conversation(user_id: str, first_message: str) -> str:
     return resp.data[0]["id"]
 
 
-def insert_message(
-    user_id: str, conversation_id: str, role: str, content: str
-) -> str:
+def insert_message(user_id: str, conversation_id: str, role: str, content: str) -> str:
     resp = (
         supabase.table("messages")
         .insert(
@@ -131,6 +144,17 @@ def insert_message(
         raise HTTPException(status_code=500, detail="Мессэж хадгалж чадсангүй.")
     return resp.data[0]["id"]
 
+
+def ensure_conversation_owner(conversation_id: str, user_id: str) -> None:
+    conv_resp = (
+        supabase.table("conversations")
+        .select("id,user_id")
+        .eq("id", conversation_id)
+        .single()
+        .execute()
+    )
+    if not conv_resp.data or conv_resp.data["user_id"] != user_id:
+        raise HTTPException(status_code=404, detail="Conversation олдсонгүй.")
 
 
 @app.get("/health")
@@ -152,25 +176,13 @@ def list_conversations(x_user_id: Optional[str] = Header(None, alias="X-User-Id"
     return resp.data or []
 
 
-@app.get(
-    "/conversations/{conversation_id}/messages",
-    response_model=List[MessageOut],
-)
+@app.get("/conversations/{conversation_id}/messages", response_model=List[MessageOut])
 def get_messages(
     conversation_id: str,
     x_user_id: Optional[str] = Header(None, alias="X-User-Id"),
 ):
     user_id = get_user_id(x_user_id)
-
-    conv_resp = (
-        supabase.table("conversations")
-        .select("id,user_id")
-        .eq("id", conversation_id)
-        .single()
-        .execute()
-    )
-    if not conv_resp.data or conv_resp.data["user_id"] != user_id:
-        raise HTTPException(status_code=404, detail="Conversation олдсонгүй.")
+    ensure_conversation_owner(conversation_id, user_id)
 
     msg_resp = (
         supabase.table("messages")
@@ -186,13 +198,17 @@ def get_messages(
 def rename_conversation(
     conv_id: str,
     payload: ConversationUpdate,
-    user_id: str = Header(..., alias="X-User-Id"),
+    x_user_id: str = Header(..., alias="X-User-Id"),
 ):
-    """
-    Чатын гарчгийг өөрчлөх (Rename)
-    """
+    user_id = get_user_id(x_user_id)
+    ensure_conversation_owner(conv_id, user_id)
+
+    title = (payload.title or "").strip()
+    if not title:
+        raise HTTPException(status_code=400, detail="Хоосон гарчиг өгөх боломжгүй.")
+
     supabase.table("conversations").update(
-        {"title": payload.title}
+        {"title": title}
     ).eq("id", conv_id).eq("user_id", user_id).execute()
     return {"ok": True}
 
@@ -200,11 +216,11 @@ def rename_conversation(
 @app.delete("/conversations/{conv_id}")
 def delete_conversation(
     conv_id: str,
-    user_id: str = Header(..., alias="X-User-Id"),
+    x_user_id: str = Header(..., alias="X-User-Id"),
 ):
-    """
-    Чат + түүнтэй холбоотой мессэжүүдийг устгах
-    """
+    user_id = get_user_id(x_user_id)
+    ensure_conversation_owner(conv_id, user_id)
+
     supabase.table("messages").delete().eq("conversation_id", conv_id).eq("user_id", user_id).execute()
     supabase.table("conversations").delete().eq("id", conv_id).eq("user_id", user_id).execute()
     return {"ok": True}
@@ -216,25 +232,38 @@ def chat(
     x_user_id: Optional[str] = Header(None, alias="X-User-Id"),
 ):
     user_id = get_user_id(x_user_id)
-    logger.info(f"/chat called | user_id={user_id} | has_conversation_id={bool(req.conversation_id)}")
-    logger.info(f"user_message_len={len(req.message or '')}")
+    message = (req.message or "").strip()
+
+    logger.info(
+        "/chat called | user_id=%s | has_conversation_id=%s",
+        user_id,
+        bool(req.conversation_id),
+    )
+    logger.info("user_message_len=%s", len(message))
+
+    if not message:
+        raise HTTPException(status_code=400, detail="Хоосон мессеж явуулах боломжгүй.")
 
     conversation_id = req.conversation_id
     if not conversation_id:
-        conversation_id = create_conversation(user_id, req.message)
-        logger.info(f"conversation_created | conversation_id={conversation_id}")
+        conversation_id = create_conversation(user_id, message)
+        logger.info("conversation_created | conversation_id=%s", conversation_id)
+    else:
+        ensure_conversation_owner(conversation_id, user_id)
 
-    user_msg_id = insert_message(user_id, conversation_id, "user", req.message)
+    user_msg_id = insert_message(user_id, conversation_id, "user", message)
 
     try:
         logger.info("rag_answer_start")
-        answer_text = engine.answer(req.message)
-        logger.info(f"rag_answer_done | answer_len={len(answer_text or '')}")
+        answer_text = engine.answer(message)
+        logger.info("rag_answer_done | answer_len=%s", len(answer_text or ""))
     except Exception as e:
         logger.error("rag_answer_failed", exc_info=True)
         raise HTTPException(status_code=500, detail=f"RAG engine алдаа: {e}")
 
     assistant_msg_id = insert_message(user_id, conversation_id, "assistant", answer_text)
+
+    now = time.strftime("%Y-%m-%dT%H:%M:%S")
 
     return {
         "conversation_id": conversation_id,
@@ -242,14 +271,14 @@ def chat(
             {
                 "id": user_msg_id,
                 "role": "user",
-                "content": req.message,
-                "created_at": time.strftime("%Y-%m-%dT%H:%M:%S")
+                "content": message,
+                "created_at": now,
             },
             {
                 "id": assistant_msg_id,
                 "role": "assistant",
                 "content": answer_text,
-                "created_at": time.strftime("%Y-%m-%dT%H:%M:%S")
-            }
+                "created_at": now,
+            },
         ],
     }
