@@ -160,7 +160,7 @@ class AstriaRAGEngine:
             order = int(md.get("order", 0) or 0)
             key = (doc_id, order)
 
-            if key in seen: 
+            if key in seen:
                 continue
             seen.add(key)
 

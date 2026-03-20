@@ -262,3 +262,13 @@ Traceback (most recent call last):
     raise self._hydrate_error(metadata)
 neo4j.exceptions.ClientError: {code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: Index query vector has 1536 dimensions, but indexed vectors have 3072.}
 2026-03-19 15:15:28,038 | ERROR | neo4j.pool | Unable to retrieve routing information
+2026-03-20 11:13:01,602 | ERROR | neo4j.pool | Unable to retrieve routing information
+2026-03-20 11:14:33,005 | ERROR | api | rag_answer_failed
+Traceback (most recent call last):
+  File "C:\Users\tengisbold\OneDrive - Digital Concept\Documents\CHATBOT_PROJECT\AstraAi\AstraAi\backend\api\main.py", line 258, in chat
+    answer_text = engine.answer(message)
+  File "C:\Users\tengisbold\OneDrive - Digital Concept\Documents\CHATBOT_PROJECT\AstraAi\AstraAi\backend\rag\rag_engine.py", line 279, in answer
+    context = self._build_context(ctx_rows)
+  File "C:\Users\tengisbold\OneDrive - Digital Concept\Documents\CHATBOT_PROJECT\AstraAi\AstraAi\backend\rag\rag_engine.py", line 205, in _build_context
+    if len(snippet) > self.max_snippet_chars:
+AttributeError: 'AstriaRAGEngine' object has no attribute 'max_snippet_chars'. Did you mean: 'max_context_chars'?
