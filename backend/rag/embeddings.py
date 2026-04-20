@@ -21,7 +21,10 @@ def get_llm():
     """
     Central place for chat LLM.
     """
-    model = os.getenv("OPENAI_CHAT_MODEL") or os.getenv("LLM_MODEL", "gpt-5-mini")
+    model = os.getenv("OPENAI_CHAT_MODEL") or os.getenv("LLM_MODEL", "gpt-4o-mini")
+
+    if model.startswith("gpt-4o"):
+        return ChatOpenAI(model=model, temperature=0.2)
     temp = float(os.getenv("LLM_TEMPERATURE", "0.2"))
 
     # GPT-5 chat models only accept the default temperature behavior.

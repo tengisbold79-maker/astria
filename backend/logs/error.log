@@ -272,3 +272,5 @@ Traceback (most recent call last):
   File "C:\Users\tengisbold\OneDrive - Digital Concept\Documents\CHATBOT_PROJECT\AstraAi\AstraAi\backend\rag\rag_engine.py", line 205, in _build_context
     if len(snippet) > self.max_snippet_chars:
 AttributeError: 'AstriaRAGEngine' object has no attribute 'max_snippet_chars'. Did you mean: 'max_context_chars'?
+2026-03-30 10:20:59,204 | ERROR | neo4j.pool | Unable to retrieve routing information
+2026-04-15 15:44:19,688 | ERROR | neo4j.pool | Unable to retrieve routing information
