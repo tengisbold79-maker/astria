@@ -1,3 +1,30 @@
-/node_modules
+# AstraAi root дотор .gitignore үүсгэ
+cat > .gitignore << 'EOF'
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Environment — НУУЦ
 .env
-.env.local
+*.env
+
+# Data файлууд — Neo4j-д байгаа тул хэрэггүй
+data/raw/
+data/processed/
+
+# Log
+*.log
+logs/
+
+# Frontend (зөвхөн backend оруулна)
+frontend/
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+EOF
