@@ -13,6 +13,16 @@ from backend.ingest.pdf_ocr import extract_pdf_text_with_ocr
 from backend.rag.embeddings import get_embeddings
 from backend.ingest.structure_classifier import detect_structured
 from backend.ingest.concept_miner import extract_concepts
+from backend.ingest.doc_metadata import extract_fields, extract_codes
+from backend.ingest.clause_vectors import ensure_clause_vector_index, embed_document_clauses
+from backend.ingest.contract_entities import extract_contract, ingest_contract
+from backend.ingest.doc_classifier import classify, store as store_class, find_duplicates
+from backend.ingest.obligation_extractor import extract_obligations, ingest_obligations
+from backend.ingest.amendment_diff import find_base_contract, diff_amendment, ingest_diff
+from backend.ingest.document_parser import parse_document
+from backend.ingest.citation_extractor_llm import extract_citations_hybrid
+from backend.ingest.clause_concept_linker import link_clause_concepts
+from backend.ingest.graph_ingest_v2 import ensure_clause_constraints, ingest_parsed_document
 from backend.core.config import (
     NEO4J_URI,
     NEO4J_USER,
@@ -97,13 +107,14 @@ def _get_driver():
     return GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
 
 
-def _ensure_doc_graph(driver, doc_id: str, title: str):
+def _ensure_doc_graph(driver, doc_id: str, title: str, doc_type: str = "other"):
     cypher = """
     MERGE (d:Doc {doc_id:$doc_id})
-    SET d.title = coalesce(d.title, $title)
+    SET d.title    = coalesce(d.title, $title),
+        d.doc_type = coalesce(d.doc_type, $doc_type)
     """
     with driver.session() as s:
-        s.run(cypher, doc_id=doc_id, title=title)
+        s.run(cypher, doc_id=doc_id, title=title, doc_type=doc_type)
 
 
 def _delete_existing_doc_graph(driver, doc_id: str):
@@ -113,6 +124,12 @@ def _delete_existing_doc_graph(driver, doc_id: str):
     """
     with driver.session() as s:
         s.run(cypher, doc_id=doc_id)
+
+
+def _delete_existing_clauses(driver, doc_id: str):
+    """Дахин ingest хийхэд хуучин Clause устгана — идемпотент байлгах."""
+    with driver.session() as s:
+        s.run("MATCH (c:Clause {doc_id:$doc_id}) DETACH DELETE c", doc_id=doc_id)
 
 
 def _delete_existing_chunks(driver, doc_id: str):
@@ -231,7 +248,18 @@ def index_all_raw_files() -> int:
     vs = get_vector_store()
     driver = _get_driver()
 
+    try:
+        ensure_clause_constraints(driver)
+    except Exception as e:
+        print(f"[WARN] clause constraint: {e}")
+    try:
+        ensure_clause_vector_index(driver)
+    except Exception as e:
+        print(f"[WARN] clause vector index: {e}")
+
     total_chunks = 0
+    total_clauses = 0
+    total_citations = 0
 
     for meta in metas:
         try:
@@ -274,11 +302,12 @@ def index_all_raw_files() -> int:
             # хуучин graph/chunk-ийг эхэлж устгана
             _delete_existing_doc_graph(driver, meta.doc_id)
             _delete_existing_chunks(driver, meta.doc_id)
+            _delete_existing_clauses(driver, meta.doc_id)
 
             vs.add_documents(docs)
             total_chunks += len(docs)
 
-            _ensure_doc_graph(driver, meta.doc_id, meta.title)
+            _ensure_doc_graph(driver, meta.doc_id, meta.title, meta.doc_type)
 
             link_rows = [
                 {
@@ -296,11 +325,124 @@ def index_all_raw_files() -> int:
             decision = detect_structured(text, filename=meta.title)
             concepts = extract_concepts(text, top_n=20) if decision.is_structured else []
 
+            try:
+                fields = extract_fields(meta.path)
+                codes = extract_codes(meta.path)
+                with driver.session() as s:
+                    s.run("MATCH (d:Doc {doc_id:$id})-[:HAS_FIELD]->(f:DocField) "
+                          "DETACH DELETE f", id=meta.doc_id)
+                    if fields:
+                        s.run("""
+                            MATCH (d:Doc {doc_id:$id})
+                            UNWIND $fields AS f
+                            CREATE (df:DocField {label: f.label, value: f.value,
+                                                 label_lower: toLower(f.label)})
+                            MERGE (d)-[:HAS_FIELD]->(df)
+                        """, id=meta.doc_id, fields=fields)
+                    if codes.get("own"):
+                        s.run("MATCH (d:Doc {doc_id:$id}) SET d.reg_code=$c",
+                              id=meta.doc_id, c=codes["own"])
+                    s.run("MATCH (d:Doc {doc_id:$id})-[r:REFERENCES_DOC]->() DELETE r",
+                          id=meta.doc_id)
+                    if codes.get("related"):
+                        s.run("""
+                            MATCH (d:Doc {doc_id:$id})
+                            UNWIND $rels AS r
+                            MERGE (t:DocRef {code: r.code})
+                              ON CREATE SET t.title = r.title
+                            MERGE (d)-[:REFERENCES_DOC]->(t)
+                        """, id=meta.doc_id, rels=codes["related"])
+                print(f"[OK] {meta.title}: fields={len(fields)} "
+                      f"refs={len(codes.get('related') or [])}")
+            except Exception as e:
+                import traceback
+                print(f"[WARN] {meta.title}: metadata: {type(e).__name__}: {e}")
+                traceback.print_exc()
+
+            cls = {"doc_type": "other", "status": "active", "confidence": 0}
+            try:
+                cls = classify(text, filename=meta.title)
+                store_class(driver, meta.doc_id, cls, find_duplicates(driver, meta.doc_id))
+                print(f"[OK] {meta.title}: төрөл={cls['doc_type']} "
+                      f"төлөв={cls['status']} ({cls['confidence']})")
+            except Exception as e:
+                print(f"[WARN] {meta.title}: classify: {e}")
+
+            try:
+                if cls.get("doc_type") not in ("contract", "contract_amendment",
+                                               "contract_annex"):
+                    raise StopIteration
+                cdata = extract_contract(text)
+                if cdata:
+                    ingest_contract(driver, meta.doc_id, cdata)
+                    print(f"[OK] {meta.title}: гэрээ илэрлээ "
+                          f"({cdata.get('supplier') or '—'}, "
+                          f"дуусах {cdata.get('end_date') or '—'})")
+            except StopIteration:
+                pass
+            except Exception as e:
+                print(f"[WARN] {meta.title}: contract: {e}")
+
             _upsert_concepts(driver, meta.doc_id, concepts)
             _link_chunk_concepts(driver, meta.doc_id, docs, concepts)
 
+            # ── ШИНЭ: заалтын бүтэц + иш татлага + Concept гүүр ──────
+            n_clauses = n_citations = 0
+            try:
+                parsed = parse_document(text, doc_id=meta.doc_id, title=meta.title)
+                if parsed.clauses:
+                    use_llm = os.getenv("CITATION_USE_LLM", "true").lower() == "true"
+                    citations = extract_citations_hybrid(parsed, use_llm=use_llm)
+                    ingest_parsed_document(driver, parsed, citations)
+                    try:
+                        link_clause_concepts(driver, meta.doc_id, parsed, concepts)
+                    except Exception as e:
+                        print(f"[WARN] {meta.title}: clause-concept: {e}")
+                    if cls.get("doc_type") == "contract_amendment":
+                        try:
+                            base = find_base_contract(driver, meta.doc_id, text)
+                            if base:
+                                rows = diff_amendment(driver, meta.doc_id,
+                                                      base["doc_id"], parsed)
+                                n = ingest_diff(driver, meta.doc_id,
+                                                base["doc_id"], rows)
+                                mat = sum(1 for r in rows if r["material"])
+                                print(f"[OK] {meta.title}: өөрчлөлт={n} "
+                                      f"(материаллаг {mat}) <- {base['title'][:34]}")
+                            else:
+                                print(f"[INFO] {meta.title}: үндсэн гэрээ олдсонгүй")
+                        except Exception as e:
+                            print(f"[WARN] {meta.title}: amendment: {e}")
+
+                    if cls.get("doc_type") in ("contract", "contract_amendment",
+                                               "contract_annex"):
+                        try:
+                            obs = extract_obligations(parsed)
+                            n_ob = ingest_obligations(driver, meta.doc_id, obs)
+                            crit = sum(1 for o in obs if o.get("critical"))
+                            print(f"[OK] {meta.title}: үүрэг={n_ob} (чухал {crit})")
+                        except Exception as e:
+                            print(f"[WARN] {meta.title}: obligation: {e}")
+
+                    try:
+                        n_vec = embed_document_clauses(
+                            driver, meta.doc_id, parsed, meta.title)
+                        print(f"[OK] {meta.title}: clause embeddings={n_vec}")
+                    except Exception as e:
+                        print(f"[WARN] {meta.title}: clause embed: {e}")
+                    n_clauses = len(parsed.clauses)
+                    n_citations = len(citations)
+                    total_clauses += n_clauses
+                    total_citations += n_citations
+                else:
+                    print(f"[INFO] {meta.title}: заалтын бүтэц олдсонгүй, vector-only")
+            except Exception as e:
+                print(f"[WARN] {meta.title}: parser алдаа: {e}")
+
             print(
-                f"[OK] {meta.title}: chunks={len(docs)} structured={decision.is_structured} score={decision.score:.2f}"
+                f"[OK] {meta.title}: chunks={len(docs)} clauses={n_clauses} "
+                f"citations={n_citations} structured={decision.is_structured} "
+                f"score={decision.score:.2f}"
             )
 
         except Exception as e:
@@ -308,6 +450,7 @@ def index_all_raw_files() -> int:
             continue
 
     driver.close()
+    print(f"\n[SUMMARY] chunks={total_chunks} clauses={total_clauses} citations={total_citations}")
     return total_chunks
 
 

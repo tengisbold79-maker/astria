@@ -42,13 +42,63 @@ def extract_concepts(text: str, top_n: int = 15, use_llm: bool = True) -> List[T
 
 
 def _llm_concepts(text: str, top_n: int) -> List[Tuple[str, float]]:
+    """
+    ЧУХАЛ ЗАСВАР: өмнө нь зөвхөн эхний 1500 тэмдэгтийг уншдаг байсан.
+    14,000 тэмдэгттэй бодлогын баримтын 10% нь л уншигдаж, үлдсэн хэсгийн
+    ойлголтууд бүрэн алдагддаг байв. Concept-д суурилсан graph traversal
+    нь эдгээр ойлголт дээр тулгуурладаг тул энэ нь чанарыг ноцтой бууруулна.
+
+    Одоо баримтыг цонхоор гүйлгэж бүхэлд нь уншина.
+    """
+    windows = _split_windows(text, window=3500, max_windows=6)
+    if len(windows) <= 1:
+        return _llm_concepts_single(windows[0] if windows else text, top_n)
+
+    merged: dict = {}
+    for w in windows:
+        try:
+            for name, weight in _llm_concepts_single(w, top_n):
+                # Олон цонхонд давтагдсан ойлголт илүү чухал
+                merged[name] = max(merged.get(name, 0.0), weight) + (
+                    0.1 if name in merged else 0.0
+                )
+        except Exception as e:
+            logger.warning("llm_concept_window_failed | %s", e)
+            continue
+
+    if not merged:
+        return _frequency_concepts(text, top_n)
+
+    ranked = sorted(merged.items(), key=lambda kv: kv[1], reverse=True)
+    return [(n, min(w, 1.0)) for n, w in ranked[:top_n * 2]]
+
+
+def _split_windows(text: str, window: int = 3500, max_windows: int = 6) -> List[str]:
+    """Баримтыг давхцалгүй цонхнуудад хуваана (мөрийн зааг дээр таслана)."""
+    t = (text or "").strip()
+    if len(t) <= window:
+        return [t] if t else []
+
+    windows: List[str] = []
+    start = 0
+    while start < len(t) and len(windows) < max_windows:
+        end = min(start + window, len(t))
+        if end < len(t):
+            nl = t.rfind("\n", start + window // 2, end)
+            if nl > start:
+                end = nl
+        windows.append(t[start:end])
+        start = end
+    return windows
+
+
+def _llm_concepts_single(snippet: str, top_n: int) -> List[Tuple[str, float]]:
     import os
     from openai import OpenAI
+    from backend.rag.embeddings import get_openai_client_kwargs, get_chat_model_name
 
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
-    # Текст хэт урт бол хэрчинэ
-    snippet = text[:1500] if len(text) > 1500 else text
+    # Локал провайдер идэвхтэй бол base_url автоматаар локал сервер рүү заана
+    client = OpenAI(**get_openai_client_kwargs())
 
     prompt = f"""Дараах байгууллагын дотоод баримт бичгийн текстээс гол ойлголт, нэр томьёо, тусгай нэрийг гарга.
 
@@ -65,7 +115,7 @@ def _llm_concepts(text: str, top_n: int) -> List[Tuple[str, float]]:
 - Хамгийн ихдээ {top_n} ойлголт"""
 
     resp = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model=get_chat_model_name(),
         messages=[{"role": "user", "content": prompt}],
         temperature=0,
         max_tokens=300,
@@ -74,6 +124,9 @@ def _llm_concepts(text: str, top_n: int) -> List[Tuple[str, float]]:
     raw = resp.choices[0].message.content.strip()
 
     # JSON parse
+    # Qwen зэрэг "reasoning" загварууд <think>...</think> блок гаргадаг —
+    # түүнийг арилгахгүй бол JSON парс унана.
+    raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
     raw = re.sub(r"```json|```", "", raw).strip()
     data = json.loads(raw)
     concepts_list = data.get("concepts", [])

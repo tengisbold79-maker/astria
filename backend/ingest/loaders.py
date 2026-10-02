@@ -11,6 +11,26 @@ def load_pdf(path: str) -> str:
     return "\n".join(texts)
 
 def load_docx(path: str) -> str:
+    """DOCX уншина.
+
+    ЧУХАЛ: Word-ийн АВТОМАТ дугаарлалт (1.1, 1.2 гэх мэт) нь paragraph.text
+    дотор БАЙДАГГҮЙ — numbering.xml дотор тохиргоо хэлбэрээр хадгалагддаг.
+    Тиймээс энгийн уншилт заалтын дугаарыг бүгдийг алдагдуулна.
+
+    docx_numbering.load_docx_with_numbering() дугаарыг сэргээж текстэд
+    буцааж залгана. Ямар нэг шалтгаанаар унавал хуучин аргаар уншина.
+    """
+    try:
+        from backend.ingest.docx_numbering import load_docx_with_numbering
+        text = load_docx_with_numbering(path)
+        if text and text.strip():
+            return text
+    except Exception as e:
+        import logging
+        logging.getLogger("loaders").warning(
+            "docx_numbering бүтэлгүйтэв, энгийн уншилтад шилжлээ | %s", e
+        )
+
     doc = docx.Document(path)
     texts = [p.text for p in doc.paragraphs if p.text.strip()]
     return "\n".join(texts)

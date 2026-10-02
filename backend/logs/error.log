@@ -274,3 +274,484 @@ Traceback (most recent call last):
 AttributeError: 'AstriaRAGEngine' object has no attribute 'max_snippet_chars'. Did you mean: 'max_context_chars'?
 2026-03-30 10:20:59,204 | ERROR | neo4j.pool | Unable to retrieve routing information
 2026-04-15 15:44:19,688 | ERROR | neo4j.pool | Unable to retrieve routing information
+2026-05-27 10:38:51,126 | ERROR | api | rag_answer_failed
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 258, in chat
+    answer_text = engine.answer(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\rag\rag_engine.py", line 518, in answer
+    ctx_rows = self.retrieve(question, needs_rerank=route.needs_rerank, doc_hint=doc_hint)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\rag\rag_engine.py", line 382, in retrieve
+    vhits = self.vs.similarity_search_with_score(query, k=self.top_k)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 974, in similarity_search_with_score
+    docs = self.similarity_search_with_score_by_vector(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 1097, in similarity_search_with_score_by_vector
+    results = self.query(read_query, params=parameters)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 617, in query
+    return [r.data() for r in data]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 617, in <listcomp>
+    return [r.data() for r in data]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\work\result.py", line 378, in __iter__
+    self._connection.fetch_message()
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_common.py", line 178, in inner
+    func(*args, **kwargs)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_bolt.py", line 860, in fetch_message
+    res = self._process_message(tag, fields)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_bolt5.py", line 370, in _process_message
+    response.on_failure(summary_metadata or {})
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_common.py", line 245, in on_failure
+    raise Neo4jError.hydrate(**metadata)
+neo4j.exceptions.ClientError: {code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: astria_index}
+2026-05-27 10:39:31,532 | ERROR | api | rag_answer_failed
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 258, in chat
+    answer_text = engine.answer(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\rag\rag_engine.py", line 518, in answer
+    ctx_rows = self.retrieve(question, needs_rerank=route.needs_rerank, doc_hint=doc_hint)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\rag\rag_engine.py", line 382, in retrieve
+    vhits = self.vs.similarity_search_with_score(query, k=self.top_k)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 974, in similarity_search_with_score
+    docs = self.similarity_search_with_score_by_vector(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 1097, in similarity_search_with_score_by_vector
+    results = self.query(read_query, params=parameters)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 617, in query
+    return [r.data() for r in data]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 617, in <listcomp>
+    return [r.data() for r in data]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\work\result.py", line 378, in __iter__
+    self._connection.fetch_message()
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_common.py", line 178, in inner
+    func(*args, **kwargs)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_bolt.py", line 860, in fetch_message
+    res = self._process_message(tag, fields)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_bolt5.py", line 370, in _process_message
+    response.on_failure(summary_metadata or {})
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_common.py", line 245, in on_failure
+    raise Neo4jError.hydrate(**metadata)
+neo4j.exceptions.ClientError: {code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: astria_index}
+2026-05-27 10:41:08,761 | ERROR | api | rag_answer_failed
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 258, in chat
+    answer_text = engine.answer(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\rag\rag_engine.py", line 518, in answer
+    ctx_rows = self.retrieve(question, needs_rerank=route.needs_rerank, doc_hint=doc_hint)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\rag\rag_engine.py", line 382, in retrieve
+    vhits = self.vs.similarity_search_with_score(query, k=self.top_k)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 974, in similarity_search_with_score
+    docs = self.similarity_search_with_score_by_vector(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 1097, in similarity_search_with_score_by_vector
+    results = self.query(read_query, params=parameters)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 617, in query
+    return [r.data() for r in data]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 617, in <listcomp>
+    return [r.data() for r in data]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\work\result.py", line 378, in __iter__
+    self._connection.fetch_message()
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_common.py", line 178, in inner
+    func(*args, **kwargs)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_bolt.py", line 860, in fetch_message
+    res = self._process_message(tag, fields)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_bolt5.py", line 370, in _process_message
+    response.on_failure(summary_metadata or {})
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_common.py", line 245, in on_failure
+    raise Neo4jError.hydrate(**metadata)
+neo4j.exceptions.ClientError: {code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: astria_index}
+2026-05-27 10:43:59,682 | ERROR | api | rag_answer_failed
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 258, in chat
+    answer_text = engine.answer(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\rag\rag_engine.py", line 518, in answer
+    ctx_rows = self.retrieve(question, needs_rerank=route.needs_rerank, doc_hint=doc_hint)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\rag\rag_engine.py", line 382, in retrieve
+    vhits = self.vs.similarity_search_with_score(query, k=self.top_k)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 974, in similarity_search_with_score
+    docs = self.similarity_search_with_score_by_vector(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 1097, in similarity_search_with_score_by_vector
+    results = self.query(read_query, params=parameters)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 617, in query
+    return [r.data() for r in data]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_community\vectorstores\neo4j_vector.py", line 617, in <listcomp>
+    return [r.data() for r in data]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\work\result.py", line 378, in __iter__
+    self._connection.fetch_message()
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_common.py", line 178, in inner
+    func(*args, **kwargs)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_bolt.py", line 860, in fetch_message
+    res = self._process_message(tag, fields)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_bolt5.py", line 370, in _process_message
+    response.on_failure(summary_metadata or {})
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\neo4j\_sync\io\_common.py", line 245, in on_failure
+    raise Neo4jError.hydrate(**metadata)
+neo4j.exceptions.ClientError: {code: Neo.ClientError.Procedure.ProcedureCallFailed} {message: Failed to invoke procedure `db.index.vector.queryNodes`: Caused by: java.lang.IllegalArgumentException: There is no such vector schema index: astria_index}
+2026-06-02 14:55:38,257 | ERROR | neo4j.pool | Unable to retrieve routing information
+2026-06-02 14:59:48,654 | ERROR | api | req_fail | rid=873a4046-f426-4b19-8bbf-51933057d993 | method=POST | path=/auth/register | user_id=None | ms=102
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 157, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\streams\memory.py", line 132, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 96, in _log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 163, in call_next
+    raise app_exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 273, in register
+    existing = db_fetch_one("SELECT id FROM users WHERE email = %s", (req.email,))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 43, in db_fetch_one
+    with get_db() as conn:
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 32, in get_db
+    conn = psycopg2.connect(DATABASE_URL)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+2026-06-02 15:01:44,261 | ERROR | api | req_fail | rid=4f53718e-0421-4622-8440-4353ce6915c5 | method=GET | path=/conversations | user_id=None | ms=49
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 157, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\streams\memory.py", line 132, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 96, in _log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 163, in call_next
+    raise app_exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 327, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 176, in serialize_response
+    raise ResponseValidationError(
+fastapi.exceptions.ResponseValidationError: 1 validation errors:
+  {'type': 'string_type', 'loc': ('response', 0, 'created_at'), 'msg': 'Input should be a valid string', 'input': datetime.datetime(2026, 6, 2, 15, 1, 44, 62108, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800)))}
+
+2026-06-02 15:02:28,271 | ERROR | api | req_fail | rid=c87f4a88-f433-45b2-b9db-04762826c9b7 | method=GET | path=/conversations | user_id=None | ms=75
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 157, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\streams\memory.py", line 132, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 96, in _log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 163, in call_next
+    raise app_exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 327, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 176, in serialize_response
+    raise ResponseValidationError(
+fastapi.exceptions.ResponseValidationError: 1 validation errors:
+  {'type': 'string_type', 'loc': ('response', 0, 'created_at'), 'msg': 'Input should be a valid string', 'input': datetime.datetime(2026, 6, 2, 15, 1, 44, 62108, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800)))}
+
+2026-06-05 16:21:41,661 | ERROR | api | req_fail | rid=18626e77-0197-4a9b-9903-3d127497249d | method=GET | path=/conversations | user_id=None | ms=654
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 157, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\streams\memory.py", line 132, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 96, in _log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 163, in call_next
+    raise app_exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 327, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 176, in serialize_response
+    raise ResponseValidationError(
+fastapi.exceptions.ResponseValidationError: 1 validation errors:
+  {'type': 'string_type', 'loc': ('response', 0, 'created_at'), 'msg': 'Input should be a valid string', 'input': datetime.datetime(2026, 6, 2, 15, 1, 44, 62108, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800)))}
+
+2026-06-05 16:26:46,405 | ERROR | api | req_fail | rid=44e4c01c-0751-4c7f-b778-ea5286fc126a | method=GET | path=/conversations | user_id=None | ms=125
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 157, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\streams\memory.py", line 132, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 96, in _log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 163, in call_next
+    raise app_exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 327, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 176, in serialize_response
+    raise ResponseValidationError(
+fastapi.exceptions.ResponseValidationError: 1 validation errors:
+  {'type': 'string_type', 'loc': ('response', 0, 'created_at'), 'msg': 'Input should be a valid string', 'input': datetime.datetime(2026, 6, 2, 15, 1, 44, 62108, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800)))}
+
+2026-06-05 16:29:50,419 | ERROR | api | req_fail | rid=e8c62531-61e1-48ca-9231-847fa344e5c1 | method=GET | path=/conversations | user_id=None | ms=109
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 157, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\anyio\streams\memory.py", line 132, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\tengisbold.d\Documents\python_project\Astria\backend\api\main.py", line 96, in _log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 163, in call_next
+    raise app_exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 327, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tengisbold.d\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 176, in serialize_response
+    raise ResponseValidationError(
+fastapi.exceptions.ResponseValidationError: 1 validation errors:
+  {'type': 'string_type', 'loc': ('response', 0, 'created_at'), 'msg': 'Input should be a valid string', 'input': datetime.datetime(2026, 6, 2, 15, 1, 44, 62108, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800)))}
+
+2026-06-08 08:42:20,671 | ERROR | neo4j.pool | Unable to retrieve routing information
+2026-08-21 16:13:46,779 | ERROR | neo4j.pool | Unable to retrieve routing information

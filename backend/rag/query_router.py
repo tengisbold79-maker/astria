@@ -1,5 +1,20 @@
+"""
+query_router.py — Динамик routing
+
+Hardcode keyword байхгүй.
+Neo4j Concept/Doc-аас автоматаар олно.
+Шинэ байгууллага, шинэ журам орвол гараар засах шаардлагагүй.
+"""
+
 import re
+import os
 from dataclasses import dataclass
+from typing import Optional, List
+from functools import lru_cache
+
+from neo4j import GraphDatabase
+
+from backend.core.config import NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD
 
 
 @dataclass
@@ -9,26 +24,12 @@ class RouteDecision:
     needs_rerank: bool
 
 
-_SECTION_RE = re.compile(r"\b\d+(?:\.\d+){1,3}\b")
-
-_TECHNICAL_KEYWORDS = [
-    "камер", "hikvision", "pos", "sms", "monitoring", "токен", "lms",
-    "internet explorer", "ie mode", "edge", "browser", "ip хаяг",
-    "playback", "бичлэг", "устгал", "excel", "import", "баркод",
-    "veritech", "helpdesk", "jira", "outlook", "call center",
-    "backup", "restore", "сервер", "архитектур", "тест", "орчин",
-    "хавсралт", "л1", "l1", "жижүүр", "хуваарь", "эрх", "матриц",
-    "тохиргоо", "өөрчлөлт", "р1", "р2", "р3", "р4", "р5", "р6",
-    "хүлээлцэх", "акт", "суваг", "алдаа", "доголдол", "ангилал",
-    "түвшин", "шийдвэрлэх", "яаралтай", "хурдан", "эрэмбэ",
-    "мэдэгдэх", "жижүүрт", "залгах", "шалгах", "дуудлагын төв",
-    "тикет", "мэйл", "ажлын бус", "хүлээж авах", "бичиг баримт",
-    "нэвтрүүлэх", "хүлээлгэн", "шөнө", "систем доголд", "имэйл",
-    "хэлэх вэ", "мэдэгдэж болох", "залгаж болох", "хүсэлт гаргах",
-    "хүлээлцдэг", "хүсэлтгүй", "it хэлтэс", "мт хэлтэс",
-]
+# ── Neo4j driver ──────────────────────────────────────────────────
+def _get_driver():
+    return GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
 
 
+# ── Normalize ─────────────────────────────────────────────────────
 def _normalize(text: str) -> str:
     q = (text or "").strip().lower()
     q = q.replace("ё", "е")
@@ -39,129 +40,220 @@ def _contains_any(q: str, terms: list) -> bool:
     return any(term in q for term in terms)
 
 
-# ШИНЭ: Энгийн хэрэглэгчийн асуулт → зөв document hint
-# Техникийн нэр томьёогүй, байгалийн хэлний асуултуудыг хамрана
-_DOC_HINTS = [
-    # Жижүүр — шөнө, систем доголдол, залгах гэх мэт
-    (["жижүүр", "жижүүрт", "жижүүрийн",
-      "шөнө", "шөнийн", "шөнө дунд",
-      "ажлын бус цаг", "хэнд хэлэх", "хэнд мэдэгдэх",
-      "залгаж болох", "утсаар холбогдох",
-      "pos-ын борлуулалт", "борлуулалт хийгдэхгүй"],
-     "жижүүр"),
-
-    # Алдаа доголдол журам — суваг, имэйл, яаж мэдэгдэх
-    (["имэйлээр мэдэгдэж", "алдааг илгээхэд", "юуг дэлгэрэнгүй",
-      "алдааг ямар суваг", "ямар сувгуудаар", "мэдэгдэж болох уу",
-      "системийн алдаа биш", "холбоогүй гэвэл",
-      "алдааны түвшин", "маш ноцтой", "4 түвшин",
-      "шийдвэрлэх хугацаа", "алдааг хэдэн түвшин"],
-     "алдаа_доголдол"),
-
-    # Сервер хүлээж авах — IT хэлтэс, backup, шинэ систем
-    (["it хэлтэс оролцохгүй", "мт хэлтэс оролцохгүй",
-      "backup заавар", "backup өгөх",
-      "шинэ систем авахад", "шинэ систем нэвтрүүлэхэд",
-      "нэвтрүүлэхээс өмнө", "хавсралт 2",
-      "бичиг баримт өгөх", "хүлээлгэн өгөх ёстой",
-      "it хэлтэс оролцох"],
-     "сервер_хүлээж_авах"),
-
-    # Өөрчлөлт — хүсэлт гаргах, хүлээлцэх, р1-р6
-    (["өөрчлөлт хийлгэхийг хүсвэл", "хүсэлт гаргах вэ",
-      "хүлээлцдэг вэ", "хүлээлцэж", "юуг тэмдэглэх",
-      "хүсэлтгүйгээр", "шууд өөрчлөлт хийж",
-      "р1", "р2", "р3", "р4", "р5", "р6",
-      "өөрчлөлтийн хүсэлт", "яаралтай засвар",
-      "өөрчлөлт хийсний дараа"],
-     "өөрчлөлт"),
-
-    # SMS
-    (["барааны баркод", "устгал бүртгэх",
-      "excel-ээр устгал", "устгалын шалтгаан"],
-     "sms"),
-
-    # POS Monitoring
-    (["lms токен", "pos monitoring", "сүлжээгүй pos", "pos гацсан"],
-     "pos_monitoring"),
-
-    # МАБ бодлогын hint-ууд
-    (["антивирус", "вирус шалгалт", "хортой программ", "malware",
-      "scan давтамж", "шалгалт хэр", "ngav", "edr", "долоо хоногт"],
-     "хортой_программ"),
-
-    (["хандах эрх цуцлах", "эрх цуцлах", "хандах эрхийг хэзээ",
-      "60 хоног ашиглаагүй", "ажилтан гарсан", "эрх цуцла",
-      "хэлтэст шилжлээ", "шилжсэн", "өөр хэлтэст", "албан тушаал өөрчлөг",
-      "системд нэвтрэхгүй", "нэвтрэх боломжгүй", "чөлөөтэй байгаад",
-      "гэрээт ажилтанд эрх", "гуравдагч этгээдэд эрх"],
-     "хандалтын_эрх"),
-
-    (["нууц үг солих", "нууц үгийн шаардлага", "нууц үгийг хэр",
-      "нууц үг хэдэн", "системийн нууц үг", "нууц үгийн урт"],
-     "нууц_үг"),
-
-    (["зочин нэвтрэх", "үнэмлэх олгох", "байгууллагад нэвтрэх",
-      "хамгаалагдсан бүс", "карт уншигч", "оффист нэвтрэх"],
-     "биет_аюулгүй_байдал"),
-
-    (["лог хадгалах", "лог файл хэдэн", "лог бүртгэл хэр",
-      "log хадгалах", "лог хугацаа"],
-     "лог_бүртгэл"),
-
-    (["usb", "флаш диск", "зөөврийн хэрэгсэл ашиглах",
-      "usb порт нээх", "флаш хэрэглэх"],
-     "зөөврийн_хэрэгсэл"),
-
-    (["нөөцлөлт", "backup", "нөөц хуулбар", "нөөцлөх"],
-     "нөөцлөлт"),
-
-    (["сүлжээний аюулгүй", "галт хана", "vlan", "dmz", "firewall"],
-     "сүлжээний_аюулгүй"),
-]
+# ── Монгол үгийн язгуур ───────────────────────────────────────────
+def _stem(word: str) -> str:
+    suffixes = [
+        "агдахгүй", "эгдэхгүй", "гдахгүй", "гдэхгүй",
+        "лагдана", "лэгдэнэ", "хгүй", "лгүй",
+        "илдэг", "улдаг", "үлдэг", "лдэг",
+        "гдэнэ", "гдана", "лдэнэ", "лдана",
+        "уудыг", "үүдийг", "уудад", "үүдэд", "ууд", "үүд",
+        "ийнх", "ийны", "ыны",
+        "аас", "ээс", "оос", "өөс",
+        "ийг", "ийн", "ний", "ыг", "ын", "ий", "ны",
+        "тай", "тэй", "той",
+        "аар", "ээр", "оор", "өөр",
+        "луу", "лүү", "руу", "рүү",
+        "сан", "сэн", "дэг", "даг", "нэ", "на",
+        "лах", "лэх", "дах", "дэх", "гах", "гэх",
+        "ах", "эх", "их", "ох", "үх",
+        "нд", "рт", "гт", "д", "т",
+    ]
+    w = word.lower()
+    for s in suffixes:
+        if w.endswith(s) and len(w) - len(s) >= 3:
+            return w[: len(w) - len(s)]
+    return w
 
 
-def get_doc_hint(query: str) -> str:
+_STOP = {
+    "юу", "вэ", "бэ", "гэж", "нь", "ын", "ийн", "аас", "ээс",
+    "дээр", "байна", "байх", "байдаг", "гэсэн", "бол", "мөн", "энэ", "тэр",
+    "ямар", "яаж", "хэрхэн", "хэдэн", "хэзээ", "хаана", "хэн", "аль",
+    "ёстой", "естой", "тавьдаг", "хийдэг", "болох", "юм", "уу", "үү",
+    "талаар", "тухай", "дараах", "доорх", "зэрэг", "бусад", "нийт",
+}
+
+
+def _extract_terms(query: str) -> List[str]:
+    """Асуултаас утга бүхий үгсийг язгуур болгон гаргана.
+    ЗАСВАР: өмнө нь цэг таслал арилгадаггүй тул "вэ?" язгуур болж үлдэж,
+    оноололд шуугиан үүсгэдэг байв."""
+    cleaned = re.sub(r"[^\w\s]", " ", _normalize(query), flags=re.UNICODE)
+    out = []
+    for w in re.split(r"\s+", cleaned):
+        if len(w) < 3 or w in _STOP:
+            continue
+        st = _stem(w)
+        if len(st) >= 3 and st not in _STOP:
+            out.append(st)
+    return out
+
+
+_TYPE_HINTS = {
+    "contract": ("гэрээ", "нийлүүлэгч", "захиалагч", "гүйцэтгэгч", "алданги",
+                 "төлбөрийн нөхцөл", "сунга", "цуцла"),
+    "invoice": ("нэхэмжлэх", "нэхэмжлэл", "нөат", "төлбөр төлөх"),
+    "act": ("акт", "хүлээн авах", "хүлээлц"),
+    "policy": ("бодлого",),
+    "procedure": ("журам", "заавар", "процесс", "дараалал"),
+    "standard": ("iso", "стандарт"),
+    "order": ("тушаал", "захирамж"),
+    "minutes": ("хурлын тэмдэглэл", "протокол"),
+    "report": ("тайлан",),
+}
+
+
+def detect_doc_types(query: str):
     q = _normalize(query)
-    for keywords, hint in _DOC_HINTS:
-        if _contains_any(q, keywords):
-            return hint
-    return None
+    hits = [t for t, words in _TYPE_HINTS.items()
+            if any(w in q for w in words)]
+    if not hits:
+        return None
+    if "contract" in hits:
+        for extra in ("contract_amendment", "contract_annex"):
+            if extra not in hits:
+                hits.append(extra)
+    if "procedure" in hits and "policy" not in hits:
+        hits.append("policy")
+    if "policy" in hits and "procedure" not in hits:
+        hits.append("procedure")
+    return hits
+
+
+# ── Dynamic doc hint ──────────────────────────────────────────────
+# ЗАСВАР: өмнөх хувилбар хамгийн олон "hit"-тэй Doc-ийг СОХРООР буцаадаг
+# байв. "шаардлага" гэх ерөнхий үг бараг бүх бодлогод байдаг тул
+# САНАМСАРГҮЙ Doc сонгогдож, rag_engine түүний оноог 2.5 дахин үржүүлж,
+# зөв баримтыг дарж БУРУУ хариулт гаргадаг байсан.
+#
+# Шинэ зарчим: гарчгийн тохирол тэргүүнд, ерөнхий үг оноогүй, тэргүүлэгч
+# тодорхой давуугүй бол hint БУЦААХГҮЙ (эргэлзээтэй үед hint байхгүй нь дээр).
+
+_GENERIC_TERMS = {
+    "шаардлаг", "журам", "журм", "бодлог", "заалт", "хэрэгл", "ашигл",
+    "байгуулл", "компани", "ажилт", "мэдээлэл", "мэдээлл", "хяналт",
+    "аюулгүй", "байдл", "үүрэг", "хариуцлаг", "тодорхойл", "хэрэгжүүл",
+    "баримт", "бичиг", "систем", "зорилг", "хамрах", "хүрээ", "нийтлэг",
+}
+
+_HINT_MIN_SCORE = 2.5
+_HINT_MARGIN = 1.5
+
+
+def _is_generic(term: str) -> bool:
+    """Язгуурлалт тогтворгүй тул УГТВАРААР тааруулна."""
+    return any(term.startswith(g) or g.startswith(term) for g in _GENERIC_TERMS)
+
+
+def _term_weight(term: str) -> float:
+    if _is_generic(term):
+        return 0.0
+    if len(term) >= 7:
+        return 1.5
+    if len(term) >= 5:
+        return 1.0
+    if len(term) == 4:
+        return 0.9
+    return 0.5
+
+
+def get_doc_hint(query: str) -> Optional[str]:
+    """Асуултад тохирох Doc олно. ЭРГЭЛЗЭЭТЭЙ ҮЕД None буцаана."""
+    terms = [t for t in _extract_terms(query) if _term_weight(t) > 0]
+    if not terms:
+        return None
+
+    weights = {t: _term_weight(t) for t in terms}
+    scores = {}
+    driver = None
+    try:
+        driver = _get_driver()
+        with driver.session() as s:
+            # Doc гарчгийн тохирол — хамгийн хүчтэй дохио
+            for row in s.run("""
+                UNWIND $terms AS term
+                MATCH (d:Doc)
+                WHERE toLower(coalesce(d.title,'')) CONTAINS term
+                   OR toLower(d.doc_id) CONTAINS term
+                RETURN d.doc_id AS doc_id, term AS term
+            """, terms=terms).data():
+                scores[row["doc_id"]] = scores.get(row["doc_id"], 0.0) + weights[row["term"]] * 3.0
+
+            # Concept тохирол — туслах дохио
+            for row in s.run("""
+                UNWIND $terms AS term
+                MATCH (c:Concept)<-[:HAS_CONCEPT]-(d:Doc)
+                WHERE toLower(c.name) CONTAINS term
+                RETURN d.doc_id AS doc_id, term AS term
+            """, terms=terms).data():
+                scores[row["doc_id"]] = scores.get(row["doc_id"], 0.0) + weights[row["term"]] * 1.0
+    except Exception as e:
+        import logging
+        logging.getLogger("query_router").warning("get_doc_hint_failed | %s", e)
+        return None
+    finally:
+        if driver is not None:
+            try:
+                driver.close()
+            except Exception:
+                pass
+
+    if not scores:
+        return None
+
+    ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
+    top_doc, top = ranked[0]
+    second = ranked[1][1] if len(ranked) > 1 else 0.0
+
+    if top < _HINT_MIN_SCORE:
+        return None
+    if second > 0 and top < second * _HINT_MARGIN:
+        import logging
+        logging.getLogger("query_router").info(
+            "doc_hint_ambiguous | top=%.1f second=%.1f -> hint өгөхгүй", top, second)
+        return None
+    return top_doc
+
+
+# ── Route query ───────────────────────────────────────────────────
+_SECTION_RE = re.compile(r"\b\d+(?:\.\d+){1,3}\b")
+
+# Байгууллага бүрт нийтлэг байдаг ерөнхий үгнүүд
+_SMALLTALK = ["сайн уу", "hello", "hi", "thanks", "thank you", "баярлалаа", "юу байна"]
+_LIST_Q    = ["ямар журам", "журмын жагсаалт", "бүх журам", "жагсаалт харуул"]
+_COUNT_Q   = ["хэдэн журам", "нийт журам", "журмын тоо", "хэчнээн журам"]
+_COMPLEX   = ["харьцуул", "compare", "дүгнэ", "тайлбарла", "analyze", "нэгтгэ"]
 
 
 def route_query(query: str) -> RouteDecision:
+    """
+    Асуултыг route-д хуваана.
+
+    Hardcode keyword байхгүй — Neo4j-аас динамикаар олно.
+    """
     q = _normalize(query)
 
+    # Тоон хэсгийн лавлагаа (1.2.3 гэх мэт)
     if _SECTION_RE.search(q):
-        return RouteDecision(route="section_lookup", needs_retrieval=True, needs_rerank=False)
+        return RouteDecision("section_lookup", True, False)
 
-    if _contains_any(q, _TECHNICAL_KEYWORDS):
-        return RouteDecision("doc_search", True, False)
-
-    # Энгийн асуулт ч гэсэн doc_hint олдвол retrieval хийнэ
-    if get_doc_hint(query):
-        return RouteDecision("doc_search", True, False)
-
-    smalltalk_phrases = ["сайн уу", "hello", "hi", "thanks", "thank you", "баярлалаа", "юу байна"]
-    if len(q.split()) <= 4 and _contains_any(q, smalltalk_phrases):
+    # Smalltalk
+    if len(q.split()) <= 4 and _contains_any(q, _SMALLTALK):
         return RouteDecision("smalltalk", False, False)
 
-    rule_words = ["журам", "журмууд", "дүрэм", "policy", "guideline", "procedure"]
-    list_verbs = ["ямар", "жагсаа", "жагсаалт", "харуул", "байгаа", "бүртгэлтэй", "list", "show"]
-    count_verbs = ["хэдэн", "нийт", "тоо", "хэчнээн", "count"]
-    complex_terms = ["харьцуул", "compare", "дүгнэ", "тайлбарла", "analyze", "нэгтгэ"]
+    # Журамын тоо
+    if _contains_any(q, _COUNT_Q):
+        return RouteDecision("count_rules", False, False)
 
-    has_rule  = _contains_any(q, rule_words)
-    has_list  = _contains_any(q, list_verbs)
-    has_count = _contains_any(q, count_verbs)
+    # Журамын жагсаалт
+    if _contains_any(q, _LIST_Q):
+        return RouteDecision("list_rules", False, False)
 
-    explicit_count = ["хэдэн журам", "нийт хэдэн журам", "хэчнээн журам", "журмын тоо"]
-    explicit_list  = ["ямар журам", "журмын жагсаалт", "бүх журмаа харуул"]
+    # Нарийн дүн шинжилгээ
+    if _contains_any(q, _COMPLEX):
+        return RouteDecision("doc_search", True, True)
 
-    if _contains_any(q, explicit_count): return RouteDecision("count_rules", False, False)
-    if _contains_any(q, explicit_list):  return RouteDecision("list_rules",  False, False)
-    if has_rule and has_count:           return RouteDecision("count_rules", False, False)
-    if has_rule and has_list:            return RouteDecision("list_rules",  False, False)
-    if _contains_any(q, complex_terms):  return RouteDecision("doc_search",  True,  True)
-
+    # Бусад бүх асуулт → doc_search
+    # get_doc_hint() нь rag_engine.py-д дуудагдана
     return RouteDecision("doc_search", True, False)

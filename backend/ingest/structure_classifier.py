@@ -52,7 +52,7 @@ def detect_structured(text: str, filename: str = "") -> StructureDecision:
         length_score
     )
     score = max(0.0, min(1.0, score))
-    is_structured = score >= 0.45
+    is_structured = score >= 0.25
 
     return StructureDecision(
         is_structured=is_structured,
